@@ -177,20 +177,23 @@ gen-oauth2-secret APP_NAME NAMESPACE SECRET_NAME="":
     fi
 
     # Fetch client credentials from kanidm
-    CLIENT_JSON="$($KANIDM_CLI --url "$KANIDM_URL" system oauth2 get "$APP_NAME" --name "$KANIDM_USER" --output json 2>/dev/null)"
+    # kanidm's stderr is NOT suppressed: an expired session otherwise shows up
+    # as a bare "exit 101" panic. If you see "Session has expired", run:
+    #   kanidm login --url "$KANIDM_URL" --name idm_admin
+    # APP_NAME must be the full kanidm client name (e.g. oauth2_borgwarehouse),
+    # so pass SECRET_NAME explicitly to keep the usual oauth2-secret-<app> name.
+    CLIENT_JSON="$($KANIDM_CLI --url "$KANIDM_URL" system oauth2 get "$APP_NAME" --name "$KANIDM_USER" --output json)"
     if [[ -z "$CLIENT_JSON" ]]; then
       echo "Error: Could not fetch client details for '$APP_NAME' from kanidm." >&2
       exit 2
     fi
 
-    CLIENT_ID=$(echo "$CLIENT_JSON" | jq -r '.attrs.uuid[0] // .uuid // empty')
-    if [[ -z "$CLIENT_ID" ]]; then
-      echo "Error: Could not extract client_id (uuid) from kanidm response." >&2
-      exit 3
-    fi
+    # kanidm's OAuth2 client_id is the client NAME, not the entry UUID
+    # (the UUID is rejected with invalid_client_id).
+    CLIENT_ID="$APP_NAME"
 
     # Get the basic secret separately
-    CLIENT_SECRET="$($KANIDM_CLI --url "$KANIDM_URL" system oauth2 show-basic-secret "$APP_NAME" --name "$KANIDM_USER" 2>/dev/null | grep -v '^$' | tail -1)"
+    CLIENT_SECRET="$($KANIDM_CLI --url "$KANIDM_URL" system oauth2 show-basic-secret "$APP_NAME" --name "$KANIDM_USER" | grep -v '^$' | tail -1)"
     if [[ -z "$CLIENT_SECRET" ]]; then
       echo "Error: Could not fetch client_secret from kanidm." >&2
       exit 3
