@@ -10,7 +10,7 @@ spec:
   routes:
     - match: >-
         Host(`rustdesk.xrs444.net`) &&
-        HeadersRegexp(`Upgrade`, `websocket`)
+        HeaderRegexp(`Upgrade`, `websocket`)
       kind: Rule
       services:
         - name: rustdesk-hbbs
