@@ -28,7 +28,7 @@ FROM node:26-alpine
 RUN apk add --no-cache tini curl
 
 RUN npm install -g --omit=dev \
-      supergateway@4.3.0 \
+      supergateway@4.3.1 \
       caldav-mcp@0.15.0 \
       @democratize-technology/vikunja-mcp@0.2.0 \
   && npm cache clean --force
