@@ -1,0 +1,39 @@
+---
+# Alerts for the CMR site. The collector (Grafana Alloy on cmrpi1) pushes via
+# remote_write with external label site="cmr"; the metrics below only exist
+# while the collector is delivering, so a silent site needs an absence alert
+# (dead-man switch), not a threshold on the pushed series.
+#   - CMRTelemetryMissing        (critical) -- no CMR series for 10m: collector,
+#                                              Pi, or the IPsec tunnel is down
+#   - CMRPingFailing             (warning)  -- blackbox ping from the Pi to a
+#                                              CMR device failing (job cmr-blackbox)
+# More alerts (NAS RAID state, AdGuard) are added with their exporters.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cmr-site-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: cmr-site
+      interval: 1m
+      rules:
+        - alert: CMRTelemetryMissing
+          expr: absent_over_time(up{site="cmr", job="alloy-cmr"}[10m])
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: No telemetry received from the CMR site
+            description: >-
+              No up{site="cmr",job="alloy-cmr"} series for 10 minutes. Check
+              the ER605 <-> Firewalla IPsec tunnel, cmrpi1, and Alloy there.
+        - alert: CMRPingFailing
+          expr: probe_success{site="cmr", job="cmr-blackbox"} == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "CMR device {{ $labels.instance }} not answering ping"
+            description: >-
+              The Pi at CMR cannot ping {{ $labels.instance }} for 5 minutes.

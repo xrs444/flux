@@ -1,0 +1,17 @@
+---
+# HTTP basic auth for machine clients that push telemetry from the CMR site
+# (Grafana Alloy on cmrpi1: Prometheus remote_write and Loki push). The
+# interactive dashboard-auth (oauth2-proxy) cannot be used by a daemon.
+# Credentials live in the SealedSecret cmr-write-basic-auth (key "users",
+# htpasswd format); the plaintext is stored in nix/secrets/cmr.yaml (sops) for
+# Alloy on the Pi.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: cmr-write-auth
+  namespace: monitoring
+spec:
+  basicAuth:
+    secret: cmr-write-basic-auth
+    # Do not forward the Authorization header to Prometheus/Loki.
+    removeHeader: true

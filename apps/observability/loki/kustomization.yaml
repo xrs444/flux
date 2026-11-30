@@ -9,6 +9,9 @@ resources:
   - deployment-loki.yaml
   - service-loki.yaml
   - ingressroute-loki.yaml
+  # Authenticated push for the CMR site (path rewrite + basic auth)
+  - middleware-cmr-loki-path.yaml
+  - ingressroute-loki-cmr.yaml
   - configmap-promtail.yaml
   - daemonset-promtail.yaml
   # ServiceMonitor targets the existing loki ClusterIP service (port http/3100)

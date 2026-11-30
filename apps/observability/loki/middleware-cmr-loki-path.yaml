@@ -1,0 +1,14 @@
+---
+# CMR log ingest path rewrite. Existing hosts push to /loki/api/v1/push on
+# loki.xrs444.net unauthenticated (promtail.nix), so that path must stay as it
+# is. The CMR collector instead pushes to /cmr/loki/api/v1/push, which is
+# authenticated (cmr-write-auth) and rewritten here before reaching Loki.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: cmr-loki-path
+  namespace: loki
+spec:
+  replacePathRegex:
+    regex: ^/cmr/loki/api/v1/push
+    replacement: /loki/api/v1/push

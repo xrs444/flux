@@ -74,6 +74,10 @@ spec:
                         - reserved
         retention: 30d
         retentionSize: 45GiB
+        # Accept remote_write (Prometheus remote-write protocol) so the CMR site's
+        # Alloy collector can push metrics home. Exposed only via the
+        # authenticated /api/v1/write IngressRoute (ingressroute-cmr-write.yaml).
+        enableRemoteWriteReceiver: true
         storageSpec:
           volumeClaimTemplate:
             metadata:
