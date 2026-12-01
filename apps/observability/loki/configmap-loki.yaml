@@ -35,9 +35,10 @@ data:
             period: 24h
 
     ruler:
-      # Send alerts to Prometheus Alertmanager on xsvr1
-      # Alertmanager will then forward to Apprise → ntfy
-      alertmanager_url: http://xsvr1.lan:9093
+      # Alertmanager from kube-prometheus-stack (monitoring namespace), which
+      # forwards to Apprise → ntfy. The old xsvr1:9093 Alertmanager was
+      # decommissioned with the NixOS Prometheus.
+      alertmanager_url: http://kube-prometheus-stack-alertmanager.monitoring.svc.cluster.local:9093
 
     compactor:
       working_directory: /loki/compactor

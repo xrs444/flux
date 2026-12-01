@@ -18,6 +18,10 @@ spec:
     metadata:
       labels:
         app: loki
+      annotations:
+        # No reloader in this cluster: bump to roll the pod after editing
+        # configmap-loki.yaml.
+        loki.xrs444.net/config-revision: "2026-12-01-alertmanager"
     spec:
       securityContext:
         fsGroup: 10001
