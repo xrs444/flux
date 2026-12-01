@@ -30,6 +30,63 @@ spec:
             description: >-
               No up{site="cmr",job="integrations/self"} series for 10 minutes. Check
               the ER605 <-> Firewalla IPsec tunnel, cmrpi1, and Alloy there.
+        # ---- cmrnas (Synology DS923+): node_exporter container, job cmrnas-node ----
+        # Data arrays are md2 and md3 (md0/md1 are DSM system partitions mirrored
+        # across all disks and always report fewer members than slots).
+        - alert: CMRNASDown
+          expr: up{site="cmr", job="cmrnas-node"} == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: CMR NAS node_exporter is not being scraped
+            description: >-
+              The Alloy collector cannot scrape 192.168.0.11:9100 (cmrnas node_exporter)
+              for 5 minutes. The NAS, its container, or the collector's path to it is down.
+        - alert: CMRNASRaidDegraded
+          expr: >-
+            node_md_disks_required{site="cmr", device=~"md2|md3"}
+            - on (device, instance, site)
+            sum by (device, instance, site) (node_md_disks{site="cmr", device=~"md2|md3", state="active"})
+            > 0
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "CMR NAS RAID array {{ $labels.device }} is degraded"
+            description: >-
+              Fewer active members than required on {{ $labels.device }}. A drive has
+              failed, been removed, or is being rebuilt (check Storage Manager).
+        - alert: CMRNASDiskFailed
+          expr: node_md_disks{site="cmr", state="failed"} > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "CMR NAS reports a failed drive in {{ $labels.device }}"
+            description: mdadm reports a failed member in {{ $labels.device }}.
+        - alert: CMRNASVolumeFilling
+          expr: >-
+            1 - node_filesystem_avail_bytes{site="cmr", job="cmrnas-node", mountpoint="/volume1"}
+            / node_filesystem_size_bytes{site="cmr", job="cmrnas-node", mountpoint="/volume1"}
+            > 0.85
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: CMR NAS volume1 is over 85% full
+            description: /volume1 on cmrnas has been above 85% used for an hour.
+        # ---- Omada gear over SNMP (ER605, switch, AP) ----
+        - alert: CMRSnmpDown
+          expr: up{site="cmr", job=~"integrations/snmp.*"} == 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "CMR SNMP polling failing ({{ $labels.job }})"
+            description: >-
+              The CMR collector cannot poll the device over SNMP v2c for 10 minutes.
+              Check the device, the site SNMP setting in Omada, or the community.
         - alert: CMRPingFailing
           # One job per target: integrations/blackbox/<target name>
           expr: probe_success{site="cmr", job=~"integrations/blackbox/.*"} == 0
