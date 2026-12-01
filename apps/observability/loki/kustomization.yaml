@@ -6,6 +6,8 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - configmap-loki.yaml
+  # Ruler alert rules (LogQL), e.g. auditd alerts from the NixOS hosts
+  - configmap-loki-rules.yaml
   - deployment-loki.yaml
   - service-loki.yaml
   - ingressroute-loki.yaml

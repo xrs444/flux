@@ -39,6 +39,14 @@ data:
       # forwards to Apprise → ntfy. The old xsvr1:9093 Alertmanager was
       # decommissioned with the NixOS Prometheus.
       alertmanager_url: http://kube-prometheus-stack-alertmanager.monitoring.svc.cluster.local:9093
+      enable_api: true
+      # Rules come from the loki-rules ConfigMap (configmap-loki-rules.yaml),
+      # mounted read-only at /etc/loki-rules/<tenant>/.
+      storage:
+        type: local
+        local:
+          directory: /etc/loki-rules
+      rule_path: /loki/rules-temp
 
     compactor:
       working_directory: /loki/compactor

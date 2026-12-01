@@ -1,0 +1,84 @@
+---
+# Loki ruler alert rules (LogQL). Mounted at /etc/loki-rules/fake/ — "fake" is
+# the tenant ID Loki uses when auth_enabled is false. The ruler re-reads this
+# directory every poll interval, so edits here apply without a restart.
+#
+# auditd: NixOS hosts run auditd with a small keyed rule set
+# (nix/modules/services/auditd) and forward records to the journal; Alloy tags
+# them audit="true" on the way to Loki. Alerts fire on the keys meant to be
+# rare; the rest (root_cmd, time_change, mount_user, sshd_config) are for
+# investigation in Grafana only.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-rules
+  namespace: loki
+data:
+  auditd.yaml: |
+    groups:
+      - name: auditd
+        interval: 1m
+        rules:
+          - alert: AuditProcessInjection
+            expr: |
+              sum by (host) (count_over_time({audit="true"} |= `key="code_injection"` [5m])) > 0
+            labels:
+              severity: critical
+              source: loki
+            annotations:
+              summary: "ptrace memory write on {{ $labels.host }}"
+              description: >-
+                A process used ptrace POKETEXT/POKEDATA/POKEUSER to write into
+                another process on {{ $labels.host }}. Legitimate only while
+                someone is debugging. Query: {host="{{ $labels.host }}", audit="true"} |= "code_injection"
+          - alert: AuditExecFromShm
+            expr: |
+              sum by (host) (count_over_time({audit="true"} |= `key="exec_shm"` [5m])) > 0
+            labels:
+              severity: critical
+              source: loki
+            annotations:
+              summary: "Program executed from /dev/shm on {{ $labels.host }}"
+              description: >-
+                Something was executed from /dev/shm on {{ $labels.host }}, a
+                common staging spot for fileless malware. Query:
+                {host="{{ $labels.host }}", audit="true"} |= "exec_shm"
+          - alert: AuditKernelModuleByUser
+            expr: |
+              sum by (host) (count_over_time({audit="true"} |= `key="kmod_user"` [5m])) > 0
+            labels:
+              severity: warning
+              source: loki
+            annotations:
+              summary: "Kernel module loaded or removed by a user on {{ $labels.host }}"
+              description: >-
+                A kernel module was loaded or unloaded from an interactive
+                session (not kernel autoload) on {{ $labels.host }}. Query:
+                {host="{{ $labels.host }}", audit="true"} |= "kmod_user"
+          - alert: AuditBacklogOverflow
+            expr: |
+              sum by (host) (count_over_time({job=~"systemd-journal|journal"} |= "audit: backlog limit exceeded" [10m])) > 0
+            labels:
+              severity: warning
+              source: loki
+            annotations:
+              summary: "Audit records dropped on {{ $labels.host }}"
+              description: >-
+                The kernel audit backlog overflowed on {{ $labels.host }} and
+                records were lost. Raise security.audit.backlogLimit or trim
+                noisy rules.
+          - alert: AuditLogsMissing
+            # Dead-man switch: systemd emits SERVICE_START/STOP audit records
+            # constantly, so total silence means the pipeline is broken
+            # (auditd, the syslog plugin, Alloy, or the audit label).
+            expr: |
+              absent_over_time({audit="true"}[1h])
+            for: 15m
+            labels:
+              severity: warning
+              source: loki
+            annotations:
+              summary: "No auditd records reaching Loki"
+              description: >-
+                No log lines with audit="true" from any host for an hour.
+                Check auditd.service and the Alloy journal pipeline.
