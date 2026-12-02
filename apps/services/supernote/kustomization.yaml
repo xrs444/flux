@@ -13,3 +13,13 @@ resources:
   - supernote.yaml
   - sftp.yaml
   - ingressroute-supernote.yaml
+
+# Work laptop's PUBLIC key for SFTP (not secret; the private key lives only on
+# the laptop). Generated so a key change gets a new content-hash name and rolls
+# the sftp pod — the server only reads authorized keys at startup, and a
+# subPath-mounted ConfigMap is never live-updated.
+configMapGenerator:
+  - name: sftp-authorized-keys
+    namespace: supernote
+    files:
+      - laptop/laptop.pub
