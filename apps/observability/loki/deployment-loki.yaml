@@ -18,6 +18,10 @@ spec:
     metadata:
       labels:
         app: loki
+      annotations:
+        # No reloader in this cluster: bump to roll the pod after editing
+        # configmap-loki.yaml (configmap-loki-rules.yaml is hot-reloaded).
+        loki.xrs444.net/config-revision: "2026-12-01-ruler-rules"
     spec:
       securityContext:
         fsGroup: 10001
@@ -36,6 +40,9 @@ spec:
           volumeMounts:
             - name: loki-config
               mountPath: /etc/loki
+            - name: loki-rules
+              mountPath: /etc/loki-rules/fake
+              readOnly: true
             - name: loki-data
               mountPath: /loki
           resources:
@@ -71,6 +78,9 @@ spec:
         - name: loki-config
           configMap:
             name: loki-config
+        - name: loki-rules
+          configMap:
+            name: loki-rules
         - name: loki-data
           persistentVolumeClaim:
             claimName: loki-data
