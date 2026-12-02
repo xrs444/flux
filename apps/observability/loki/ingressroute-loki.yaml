@@ -8,12 +8,14 @@ spec:
   entryPoints:
     - websecure
   routes:
-    # Log shipping: NixOS hosts, xpbx1 and vocibuild push here via promtail, which
-    # can't pass the oauth2-proxy gate, so the push endpoint stays ungated. The longer
-    # rule wins on Traefik's default priority. Residual risk (F1): unauthenticated
-    # write from anything that can reach the ingress.
+    # Log shipping: NixOS hosts push here via Alloy with basic auth (user loki-push, shared
+    # credential — nix secrets/loki-push.yaml). Authenticated since 2026-12 (F1 follow-up);
+    # oauth2-proxy can't be used because Alloy can't do a browser login. The longer rule wins
+    # on Traefik's default priority.
     - match: Host(`loki.xrs444.net`) && Path(`/loki/api/v1/push`)
       kind: Rule
+      middlewares:
+        - name: loki-push-auth
       services:
         - name: loki
           port: 3100

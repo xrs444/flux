@@ -1,0 +1,15 @@
+---
+# Basic auth for the host log-shipping push endpoint (/loki/api/v1/push). Credential: user
+# "loki-push", shared by every NixOS host's Alloy (nix secrets/loki-push.yaml); the htpasswd
+# entry is in the SealedSecret loki-push-auth. cmrpi1 is unaffected — it pushes via the
+# separate /cmr/... route with its own cmr-write-auth.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: loki-push-auth
+  namespace: loki
+spec:
+  basicAuth:
+    secret: loki-push-auth
+    realm: loki-push
+    removeHeader: true

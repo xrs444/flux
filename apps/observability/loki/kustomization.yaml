@@ -10,6 +10,8 @@ resources:
   - configmap-loki-rules.yaml
   - deployment-loki.yaml
   - service-loki.yaml
+  - sealedsecret-loki-push-auth.yaml
+  - middleware-loki-push-auth.yaml
   - ingressroute-loki.yaml
   # Authenticated push for the CMR site (path rewrite + basic auth)
   - middleware-cmr-loki-path.yaml
