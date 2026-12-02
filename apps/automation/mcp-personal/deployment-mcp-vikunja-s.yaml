@@ -24,7 +24,7 @@ spec:
     spec:
       initContainers:
         - name: preflight
-          image: ghcr.io/xrs444/mcp-personal@sha256:820a22e4506b3c93fd856d8d833fab3fe4c4e37f6f92180c68fa7557b6a2c023
+          image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
           command:
             - sh
             - -c
@@ -47,7 +47,7 @@ spec:
                   key: VIKUNJA_API_TOKEN
       containers:
         - name: mcp-vikunja-s
-          image: ghcr.io/xrs444/mcp-personal@sha256:820a22e4506b3c93fd856d8d833fab3fe4c4e37f6f92180c68fa7557b6a2c023
+          image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
           command: ["supergateway"]
           args:
             - --stdio
