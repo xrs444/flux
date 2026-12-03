@@ -564,6 +564,13 @@ either `f/sre/alert-ingest` or `f/sre/flux-alert-ingest`, and pings ntfy's
 `alerts-warning` topic if it finds any. A last-resort watchdog for the thing
 that watches everything else — nothing else watches it.
 
+**Vulnix CVE feed** (`f/sre/vulnix-kanban`): the nix repo's weekly Vulnix CVE
+Scan workflow posts packages with a CVE >= 9 to this Windmill script
+(repo secret `WINDMILL_VULNIX_TOKEN`). One `ops` triage card per package
+(`vulnix:<pname>`, `feed: vulnix` in the body); cards for packages a complete
+scan no longer reports are archived. Dismiss false positives in
+`nix/.github/vulnix-whitelist.toml`, or the next scan re-creates the card.
+
 ## Assignee
 
 Deliberate, human-driven work (the triage sweep's comments, Claude Code sessions)
