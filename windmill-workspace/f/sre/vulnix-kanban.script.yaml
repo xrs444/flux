@@ -1,0 +1,27 @@
+summary: Vulnix scan findings to Hermes-T ops kanban cards
+description: >-
+  Called by the nix repo's weekly Vulnix CVE Scan workflow. Upserts one triage
+  card per vulnerable package on the Hermes-T ops board, and archives cards for
+  packages a complete scan no longer reports. See vulnix-kanban.ts.
+lock: '!inline f/sre/vulnix-kanban.script.lock'
+has_on_behalf_of: false
+kind: script
+schema:
+  $schema: 'https://json-schema.org/draft/2020-12/schema'
+  type: object
+  properties:
+    complete:
+      type: boolean
+      default: false
+    dry_run:
+      type: boolean
+      default: false
+    findings:
+      type: array
+      items:
+        type: object
+    run_url:
+      type: string
+  required:
+    - findings
+    - run_url
