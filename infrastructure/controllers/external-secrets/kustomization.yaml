@@ -5,3 +5,4 @@ kind: Kustomization
 resources:
   - ./namespace-external-secrets.yaml
   - ./helmrelease-external-secrets.yaml
+  - ./certificates-bitwarden-sdk-server.yaml  # must live with the HelmRelease: the chart install waits on the sdk-server pod, which needs this TLS secret

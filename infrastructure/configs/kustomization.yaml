@@ -8,7 +8,6 @@ resources:
   - ./priority-classes      # Cluster-wide PriorityClass tiers for OOM eviction order
   - ./helmrepositories      # Additional Helm repositories for configs
   - ./cluster-issuers       # Let's Encrypt certificate issuers
-  - ./external-secrets-tls  # TLS for ESO bitwarden-sdk-server
   - ./external-secrets-store  # Flux Kustomization for the Bitwarden ClusterSecretStore
   - ./reflector             # Secret/ConfigMap replication across namespaces
   - ./coredns               # CoreDNS custom configuration for idm.xrs444.net
