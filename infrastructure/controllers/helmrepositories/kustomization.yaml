@@ -11,3 +11,4 @@ resources:
   - ./helmrepository-cilium.yaml
   - ./helmrepository-sealedsecrets.yaml
   - ./helmrepository-descheduler.yaml
+  - ./helmrepository-external-secrets.yaml

@@ -14,6 +14,7 @@ resources:
   - ./cilium/               # CNI and network policies
   - ./longhorn/             # Distributed block storage
   - ./sealedsecrets/        # Encrypted secrets for GitOps
+  - ./external-secrets/    # External Secrets Operator (Bitwarden Secrets Manager)
   - ./traefik/              # Ingress with OAuth2, CRDs managed by chart
   - ./charts/               # Infrastructure Helm charts
   - ./shared-secrets/       # Secrets for cross-namespace sharing
