@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 # supernotelib provides the `supernote-tool` CLI used by router.py.
 # Pin versions here; Renovate/uv.lock can take over later.
