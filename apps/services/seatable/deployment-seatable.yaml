@@ -68,7 +68,7 @@ spec:
               mountPath: /config-templates
       containers:
         - name: seatable
-          image: seatable/seatable-enterprise:7.0.15
+          image: seatable/seatable-enterprise:7.0.17
           ports:
             - containerPort: 80
               name: http
