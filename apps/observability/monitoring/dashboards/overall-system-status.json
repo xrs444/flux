@@ -39,17 +39,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -59,15 +59,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -76,8 +76,8 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
+        "h": 2,
+        "w": 2,
         "x": 0,
         "y": 1
       },
@@ -125,17 +125,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -145,15 +145,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -162,9 +162,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
+        "h": 2,
+        "w": 2,
+        "x": 2,
         "y": 1
       },
       "id": 102,
@@ -211,17 +211,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -231,15 +231,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -248,9 +248,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
+        "h": 2,
+        "w": 2,
+        "x": 4,
         "y": 1
       },
       "id": 103,
@@ -297,17 +297,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -317,15 +317,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -334,9 +334,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
+        "h": 2,
+        "w": 2,
+        "x": 6,
         "y": 1
       },
       "id": 104,
@@ -383,17 +383,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -403,15 +403,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -420,9 +420,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
+        "h": 2,
+        "w": 2,
+        "x": 8,
         "y": 1
       },
       "id": 105,
@@ -469,17 +469,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -489,15 +489,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -506,9 +506,9 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
+        "h": 2,
+        "w": 2,
+        "x": 10,
         "y": 1
       },
       "id": 106,
@@ -555,17 +555,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -575,15 +575,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -592,10 +592,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 5
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 1
       },
       "id": 107,
       "options": {
@@ -641,17 +641,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -661,15 +661,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -678,10 +678,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 5
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 1
       },
       "id": 108,
       "options": {
@@ -727,17 +727,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -747,15 +747,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -764,10 +764,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 5
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 1
       },
       "id": 109,
       "options": {
@@ -803,7 +803,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 9
+        "y": 3
       },
       "id": 110,
       "title": "Talos Kubernetes Nodes",
@@ -825,17 +825,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -845,15 +845,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -862,10 +862,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
+        "h": 2,
+        "w": 2,
         "x": 0,
-        "y": 10
+        "y": 4
       },
       "id": 111,
       "options": {
@@ -911,17 +911,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -931,15 +931,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -948,10 +948,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 10
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 4
       },
       "id": 112,
       "options": {
@@ -997,17 +997,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1017,15 +1017,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1034,10 +1034,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 10
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 4
       },
       "id": 113,
       "options": {
@@ -1083,17 +1083,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1103,15 +1103,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1120,10 +1120,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 10
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 4
       },
       "id": 114,
       "options": {
@@ -1169,17 +1169,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1189,15 +1189,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1206,10 +1206,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 10
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 4
       },
       "id": 115,
       "options": {
@@ -1254,15 +1254,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 3
               }
             ]
@@ -1272,10 +1272,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 10
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 4
       },
       "id": 116,
       "options": {
@@ -1320,11 +1320,11 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               }
             ]
@@ -1334,10 +1334,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 14
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 4
       },
       "id": 117,
       "options": {
@@ -1373,7 +1373,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 6
       },
       "id": 118,
       "title": "Network Devices",
@@ -1395,17 +1395,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1415,15 +1415,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1432,10 +1432,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
+        "h": 2,
+        "w": 2,
         "x": 0,
-        "y": 19
+        "y": 7
       },
       "id": 119,
       "options": {
@@ -1481,17 +1481,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1501,15 +1501,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1518,10 +1518,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 19
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 7
       },
       "id": 120,
       "options": {
@@ -1567,17 +1567,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1587,15 +1587,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1604,10 +1604,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 19
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 7
       },
       "id": 121,
       "options": {
@@ -1653,17 +1653,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1673,15 +1673,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1690,10 +1690,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 19
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 7
       },
       "id": 122,
       "options": {
@@ -1739,17 +1739,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1759,15 +1759,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1776,10 +1776,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 19
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 7
       },
       "id": 123,
       "options": {
@@ -1825,17 +1825,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1845,15 +1845,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1862,10 +1862,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 19
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 7
       },
       "id": 124,
       "options": {
@@ -1911,17 +1911,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -1931,15 +1931,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -1948,10 +1948,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 23
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 7
       },
       "id": 125,
       "options": {
@@ -1997,17 +1997,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2017,15 +2017,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2034,10 +2034,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 23
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 7
       },
       "id": 126,
       "options": {
@@ -2083,17 +2083,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2103,15 +2103,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2120,10 +2120,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 23
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 7
       },
       "id": 127,
       "options": {
@@ -2159,7 +2159,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 27
+        "y": 9
       },
       "id": 128,
       "title": "Infrastructure Services",
@@ -2181,17 +2181,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2201,15 +2201,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2218,10 +2218,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
+        "h": 2,
+        "w": 2,
         "x": 0,
-        "y": 28
+        "y": 10
       },
       "id": 129,
       "options": {
@@ -2267,17 +2267,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2287,15 +2287,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2304,10 +2304,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 3,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 10
       },
       "id": 130,
       "options": {
@@ -2353,17 +2353,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2373,15 +2373,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2390,10 +2390,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 6,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 10
       },
       "id": 131,
       "options": {
@@ -2439,17 +2439,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2459,15 +2459,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2476,10 +2476,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 9,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 10
       },
       "id": 132,
       "options": {
@@ -2525,17 +2525,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2545,15 +2545,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2562,10 +2562,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 12,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 10
       },
       "id": 133,
       "options": {
@@ -2611,17 +2611,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2631,15 +2631,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2648,10 +2648,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 15,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 10
       },
       "id": 134,
       "options": {
@@ -2697,17 +2697,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2717,15 +2717,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2734,10 +2734,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 18,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 10
       },
       "id": 135,
       "options": {
@@ -2783,17 +2783,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2803,15 +2803,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2820,10 +2820,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 28
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 10
       },
       "id": 136,
       "options": {
@@ -2859,7 +2859,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 31
+        "y": 12
       },
       "id": 137,
       "title": "Applications",
@@ -2881,17 +2881,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2901,15 +2901,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -2918,10 +2918,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
+        "h": 2,
+        "w": 2,
         "x": 0,
-        "y": 32
+        "y": 13
       },
       "id": 138,
       "options": {
@@ -2967,17 +2967,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -2987,15 +2987,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3004,10 +3004,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 3,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 13
       },
       "id": 139,
       "options": {
@@ -3053,17 +3053,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3073,15 +3073,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3090,10 +3090,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 6,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 13
       },
       "id": 140,
       "options": {
@@ -3139,17 +3139,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3159,15 +3159,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3176,10 +3176,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 9,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 13
       },
       "id": 141,
       "options": {
@@ -3225,17 +3225,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3245,15 +3245,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3262,10 +3262,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 12,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 13
       },
       "id": 142,
       "options": {
@@ -3311,17 +3311,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3331,15 +3331,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3348,10 +3348,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 15,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 13
       },
       "id": 143,
       "options": {
@@ -3397,17 +3397,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3417,15 +3417,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3434,10 +3434,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 18,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 13
       },
       "id": 144,
       "options": {
@@ -3483,17 +3483,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3503,15 +3503,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3520,10 +3520,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 32
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 13
       },
       "id": 145,
       "options": {
@@ -3569,17 +3569,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3589,15 +3589,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3606,10 +3606,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 0,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 13
       },
       "id": 146,
       "options": {
@@ -3655,17 +3655,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3675,15 +3675,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3692,10 +3692,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 3,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 18,
+        "y": 13
       },
       "id": 147,
       "options": {
@@ -3741,17 +3741,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3761,15 +3761,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3778,10 +3778,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 6,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 20,
+        "y": 13
       },
       "id": 148,
       "options": {
@@ -3827,17 +3827,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3847,15 +3847,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3864,10 +3864,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 9,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 22,
+        "y": 13
       },
       "id": 149,
       "options": {
@@ -3913,17 +3913,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -3933,15 +3933,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -3950,10 +3950,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 12,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 0,
+        "y": 15
       },
       "id": 150,
       "options": {
@@ -3999,17 +3999,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4019,15 +4019,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4036,10 +4036,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 15,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 15
       },
       "id": 151,
       "options": {
@@ -4085,17 +4085,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4105,15 +4105,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4122,10 +4122,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 18,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 15
       },
       "id": 152,
       "options": {
@@ -4171,17 +4171,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4191,15 +4191,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4208,10 +4208,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 35
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 15
       },
       "id": 153,
       "options": {
@@ -4247,7 +4247,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 38
+        "y": 17
       },
       "id": 200,
       "title": "Certificates (HTTPS endpoints \u2014 cert expiry caution)",
@@ -4269,17 +4269,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4289,15 +4289,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4306,10 +4306,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
+        "h": 2,
+        "w": 2,
         "x": 0,
-        "y": 39
+        "y": 18
       },
       "id": 201,
       "options": {
@@ -4355,17 +4355,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4375,15 +4375,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4392,10 +4392,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 3,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 18
       },
       "id": 202,
       "options": {
@@ -4441,17 +4441,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4461,15 +4461,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4478,10 +4478,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 6,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 18
       },
       "id": 203,
       "options": {
@@ -4527,17 +4527,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4547,15 +4547,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4564,10 +4564,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 9,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 18
       },
       "id": 204,
       "options": {
@@ -4613,17 +4613,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4633,15 +4633,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4650,10 +4650,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 12,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 18
       },
       "id": 205,
       "options": {
@@ -4699,17 +4699,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4719,15 +4719,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4736,10 +4736,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 15,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 18
       },
       "id": 206,
       "options": {
@@ -4785,17 +4785,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4805,15 +4805,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4822,10 +4822,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 18,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 18
       },
       "id": 207,
       "options": {
@@ -4871,17 +4871,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4891,15 +4891,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4908,10 +4908,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 39
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 18
       },
       "id": 208,
       "options": {
@@ -4957,17 +4957,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -4977,15 +4977,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -4994,10 +4994,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 0,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 18
       },
       "id": 209,
       "options": {
@@ -5043,17 +5043,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -5063,15 +5063,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -5080,10 +5080,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 3,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 18,
+        "y": 18
       },
       "id": 210,
       "options": {
@@ -5129,17 +5129,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -5149,15 +5149,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -5166,10 +5166,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 6,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 20,
+        "y": 18
       },
       "id": 211,
       "options": {
@@ -5215,17 +5215,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -5235,15 +5235,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -5252,10 +5252,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 9,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 22,
+        "y": 18
       },
       "id": 212,
       "options": {
@@ -5301,17 +5301,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -5321,15 +5321,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -5338,10 +5338,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 12,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 0,
+        "y": 20
       },
       "id": 213,
       "options": {
@@ -5387,17 +5387,17 @@
               "options": {
                 "0": {
                   "text": "WARNING",
-                  "color": "red",
+                  "color": "#ff2200",
                   "index": 0
                 },
                 "1": {
                   "text": "CAUTION",
-                  "color": "yellow",
+                  "color": "#ffaa00",
                   "index": 1
                 },
                 "2": {
                   "text": "GOOD",
-                  "color": "green",
+                  "color": "#33cc99",
                   "index": 2
                 }
               }
@@ -5407,15 +5407,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red",
+                "color": "#ff2200",
                 "value": null
               },
               {
-                "color": "yellow",
+                "color": "#ffaa00",
                 "value": 1
               },
               {
-                "color": "green",
+                "color": "#33cc99",
                 "value": 2
               }
             ]
@@ -5424,10 +5424,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 15,
-        "y": 42
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 20
       },
       "id": 214,
       "options": {
@@ -5463,7 +5463,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 45
+        "y": 22
       },
       "id": 154,
       "title": "Active Alerts",
@@ -5479,10 +5479,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
+        "h": 6,
         "w": 24,
         "x": 0,
-        "y": 46
+        "y": 23
       },
       "id": 155,
       "options": {
@@ -5523,5 +5523,5 @@
   "timezone": "browser",
   "title": "Overall System Status",
   "uid": "overall-system-status",
-  "version": 3
+  "version": 4
 }
