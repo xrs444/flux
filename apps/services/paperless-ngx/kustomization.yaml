@@ -8,7 +8,7 @@ resources:
   - deployment-paperless-ngx.yaml
   - service-paperless-ngx.yaml
   - ingressroute-paperless-ngx.yaml
-  - oauth2-sealedsecret-paperless.yaml
+  - externalsecret-oauth2-paperless.yaml
   # Storage resources
   - pv-paperless-consume.yaml
   - pvc-paperless-consume.yaml
