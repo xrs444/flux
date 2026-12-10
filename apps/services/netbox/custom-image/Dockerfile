@@ -1,4 +1,4 @@
-ARG NETBOX_VERSION=v4.7.6
+ARG NETBOX_VERSION=v4.7.7
 FROM ghcr.io/netbox-community/netbox:${NETBOX_VERSION}
 
 ADD --chmod=644 https://bootstrap.pypa.io/get-pip.py /tmp/get-pip.py
