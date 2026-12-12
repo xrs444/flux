@@ -38,7 +38,7 @@ data:
     # contextSize=128000) specifically to make 64000 here true, not just
     # floor-clearing — this field and the real backend capacity now agree.
     model:
-      default: qwen3-30b-a3b
+      default: qwen4-35b-a3b
       provider: custom
       base_url: http://xcog1.lan:4000/v1
       api_key: "${LITELLM_MASTER_KEY}"
@@ -240,7 +240,7 @@ data:
     # places for the same reason the rest of this block is duplicated
     # (fresh-PVC seed vs. git-enforced managed layer).
     model:
-      default: qwen3-30b-a3b
+      default: qwen4-35b-a3b
       provider: custom
       base_url: http://xcog1.lan:4000/v1
       api_key: "${LITELLM_MASTER_KEY}"
