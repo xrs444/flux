@@ -46,6 +46,10 @@ resources:
   # Node/container memory pressure + overcommit (added after the 2026-10-29
   # xsvr1 OOM incident — see file header)
   - prometheusrule-resource-pressure.yaml
+  # Host root-disk alerts + fail2ban exporter alerts (added 2026-12-14, NixOS 26.11
+  # rollout) and the :9191 fail2ban scrape job they rely on
+  - scrapeconfig-fail2ban.yaml
+  - prometheusrule-host-disk-fail2ban.yaml
   # Overall System Status dashboard state (0/1/2 GOOD/CAUTION/WARNING recording rules)
   - prometheusrule-status-state.yaml
   # UPS alerts (xups.lan via SNMP, xdt1-t via NUT)

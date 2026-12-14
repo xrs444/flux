@@ -1,0 +1,103 @@
+---
+# Added 2026-12-14 after the NixOS 26.11 rollout:
+# - xsvr3's root went from 139 GB to 408 GB used (88%) because killed builds left
+#   ~270 GB of trees in /nix/var/nix/builds, and nothing alerted;
+# - xidm1's 14 GB SD card filled (91%) mid-deploy and rolled the activation back.
+# Existing coverage was only the status-state tile (<10% free, no alert), so these
+# alert earlier and also project fill-up. fail2ban rules use the exporter scraped
+# by scrapeconfig-fail2ban.yaml.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: host-disk-fail2ban
+  namespace: monitoring
+  labels:
+    app: kube-prometheus-stack
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: host-disk
+      interval: 1m
+      rules:
+        - alert: HostRootDiskUsageHigh
+          expr: |
+            node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"} < 0.20
+          for: 15m
+          labels:
+            severity: warning
+            category: resource-pressure
+          annotations:
+            summary: "{{ $labels.instance }} root filesystem is over 80% full"
+            description: >
+              {{ $labels.instance }} has had under 20% free on / for 15m+. On the NixOS
+              hosts check `du -xh --max-depth=3 /nix/var | sort -rh | head` (stale build
+              trees in /nix/var/nix/builds) and `nix-collect-garbage -d`.
+
+        - alert: HostRootDiskUsageCritical
+          expr: |
+            node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"} < 0.10
+          for: 10m
+          labels:
+            severity: critical
+            category: resource-pressure
+          annotations:
+            summary: "{{ $labels.instance }} root filesystem is over 90% full"
+            description: >
+              {{ $labels.instance }} has had under 10% free on / for 10m+. Deploys that copy
+              a new system closure will fail (xidm1 rolled back at 91% on 2026-12-07).
+
+        - alert: HostRootDiskFillingUp
+          expr: |
+            predict_linear(node_filesystem_avail_bytes{job="node",mountpoint="/"}[6h], 24 * 3600) < 0
+            and
+            node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"} < 0.40
+          for: 30m
+          labels:
+            severity: warning
+            category: resource-pressure
+          annotations:
+            summary: "{{ $labels.instance }} / is projected to fill within 24h"
+            description: >
+              Linear projection of the last 6h puts {{ $labels.instance }} at zero free
+              space on / within 24h (and it is already under 40% free).
+
+    - name: fail2ban
+      interval: 1m
+      rules:
+        - alert: Fail2banExporterDown
+          expr: up{job="fail2ban"} == 0
+          for: 10m
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: "fail2ban exporter on {{ $labels.instance }} is not scraped"
+            description: >
+              Prometheus cannot reach :9191 on {{ $labels.instance }} for 10m+. Check
+              `systemctl status prometheus-fail2ban-exporter fail2ban.socket` and that the
+              host firewall still allows the cluster to reach :9191.
+
+        - alert: Fail2banSocketErrors
+          expr: increase(f2b_errors[15m]) > 0
+          for: 15m
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: "fail2ban exporter on {{ $labels.instance }} reports {{ $labels.type }} errors"
+            description: >
+              The exporter cannot talk to fail2ban's socket on {{ $labels.instance }}
+              (fail2ban 1.1.1 is socket-activated; the exporter needs the fail2ban group).
+
+        - alert: Fail2banBanSurge
+          expr: sum by (instance) (increase(f2b_jail_banned_total[1h])) > 10
+          for: 5m
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: "fail2ban banned more than 10 addresses on {{ $labels.instance }} in 1h"
+            description: >
+              Either an SSH brute-force run or a legitimate client tripping the jail
+              (a troubleshooting IP locked out xsvr1 earlier). Check
+              `fail2ban-client status sshd` and that ignoreIP still covers the LAN.

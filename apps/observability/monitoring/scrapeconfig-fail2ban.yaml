@@ -1,0 +1,33 @@
+---
+# fail2ban exporter on the NixOS hosts (NixOS 26.11 upgrade, 2026-12). Each host
+# runs prometheus-fail2ban-exporter on :9191 (nix: modules/services/monitoring/
+# exporters.nix, allowed from the cluster only). cmrpi1 has no inbound path and
+# pushes the same job through Alloy remote_write instead (alloy-cmr module).
+#
+# A ScrapeConfig resource rather than another entry in the
+# prometheus-additional-scrape-configs SealedSecret, so it can be reviewed and
+# edited without kubeseal. Selected via the release label below
+# (scrapeConfigSelectorNilUsesHelmValues is left at its default).
+#
+# Targets are hosts verified to serve f2b_* metrics on 2026-12-09. Add xcomm1,
+# xdt1-t and xlt2-s once their exporters are confirmed and they are online.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: fail2ban
+  namespace: monitoring
+  labels:
+    app: kube-prometheus-stack
+    release: kube-prometheus-stack
+spec:
+  jobName: fail2ban
+  scrapeInterval: 30s
+  staticConfigs:
+    - targets:
+        - xsvr1.lan:9191
+        - xsvr2.lan:9191
+        - xsvr3.lan:9191
+        - xsvr4.lan:9191
+        - xidm1.lan:9191
+        - xts1.lan:9191
+        - xpbx1.lan:9191
