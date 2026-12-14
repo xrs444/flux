@@ -59,14 +59,17 @@ spec:
               chown hermes:hermes /opt/data
               [ -f /opt/data/config.yaml ] || cp /opt/config-seed/config.yaml /opt/data/config.yaml
               /opt/hermes/.venv/bin/python - <<'PY'
-              import yaml
+              # v1.0.x images ship ruamel.yaml, not PyYAML
+              from ruamel.yaml import YAML
+              y = YAML(typ="safe")
+              y.default_flow_style = False
               with open("/opt/data/config.yaml") as f:
-                  live = yaml.safe_load(f) or {}
+                  live = y.load(f) or {}
               with open("/opt/config-seed/config-managed.yaml") as f:
-                  managed = yaml.safe_load(f) or {}
+                  managed = y.load(f) or {}
               live.update(managed)
               with open("/opt/data/config.yaml", "w") as f:
-                  yaml.safe_dump(live, f, sort_keys=False)
+                  y.dump(live, f)
               PY
           volumeMounts:
             - name: hermes-k-data
