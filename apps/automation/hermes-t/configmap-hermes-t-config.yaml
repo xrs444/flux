@@ -235,6 +235,12 @@ data:
       auto_decompose: false
       default_assignee: kanban-safe
 
+    webapp:
+      enabled: true
+      host: "0.0.0.0"
+      port: 9119
+      public_url: "https://hermes-t.xrs444.net"
+
     # context_length: see the detailed comment on the model: block above —
     # same value (64000, reconfirmed 2026-11-14, bug-1154), kept in both
     # places for the same reason the rest of this block is duplicated

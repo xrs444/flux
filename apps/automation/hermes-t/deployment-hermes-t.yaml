@@ -89,7 +89,7 @@ spec:
       containers:
         - name: hermes-t
           image: nousresearch/hermes-agent:v1.0.3
-          command: ["sh", "-c", "hermes dashboard --host 0.0.0.0 & exec hermes gateway run"]
+          command: ["hermes", "gateway", "run"]
           ports:
             - containerPort: 8642
               name: gateway
@@ -104,10 +104,8 @@ spec:
             # prefill restarted from scratch on retry (bug-1116).
             - name: HERMES_STREAM_STALE_TIMEOUT
               value: "900"
-            - name: HERMES_DASHBOARD
-              value: "1"
-            - name: HERMES_DASHBOARD_HOST
-              value: "0.0.0.0"
+            # Dashboard deprecated in v1.0: the gateway serves the Webapp on 9119
+            # via webapp.* in config-managed.yaml (docs/hermes-webapp-migration.md).
             - name: HERMES_DASHBOARD_PUBLIC_URL
               value: "https://hermes-t.xrs444.net"
             - name: HERMES_DASHBOARD_OIDC_ISSUER
