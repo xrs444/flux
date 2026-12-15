@@ -88,10 +88,9 @@ spec:
           env:
             - name: TZ
               value: "America/Phoenix"
-            - name: HERMES_DASHBOARD
-              value: "1"
-            - name: HERMES_DASHBOARD_HOST
-              value: "0.0.0.0"
+            # Dashboard deprecated in v1.0: the gateway serves the Webapp on the
+            # same port (9119) via webapp.* in config-managed.yaml, so
+            # HERMES_DASHBOARD=1 is dropped. See docs/hermes-webapp-migration.md.
             - name: HERMES_DASHBOARD_PUBLIC_URL
               value: "https://hermes-k.xrs444.net"
             - name: HERMES_DASHBOARD_OIDC_ISSUER
