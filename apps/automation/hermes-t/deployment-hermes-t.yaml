@@ -91,7 +91,7 @@ spec:
         # installed ("Provider: (none — built-in only)", zero banks). The
         # image has no pip and the venv is ephemeral, so install both onto
         # the persistent volume: plugin -> /opt/data/plugins/hindsight,
-        # client -> /opt/data/pydeps (on PYTHONPATH below). local_external
+        # client -> /opt/data/hs-client (on PYTHONPATH below). local_external
         # mode only needs hindsight-client, not hindsight-embed.
         - name: install-hindsight-plugin
           image: nousresearch/hermes-agent:v2026.9.24
@@ -110,8 +110,13 @@ spec:
                 cp -r hindsight-integrations/hermes /opt/data/plugins/hindsight
               fi
               $PY -m ensurepip >/dev/null 2>&1 || true
-              $PY -m pip install -q --target /opt/data/pydeps 'hindsight-client>=0.10.1,<2'
-              chown -R hermes:hermes /opt/data/plugins /opt/data/pydeps
+              # --no-deps on purpose: a full resolve put pydantic 2.14/dateutil 4/
+              # urllib3 etc. into the target dir, which PYTHONPATH then shadowed
+              # hermes' pinned venv copies (pydantic_core ImportError). The venv
+              # already has aiohttp/pydantic/dateutil/urllib3/typing-extensions;
+              # only hindsight-client and aiohttp-retry are missing.
+              $PY -m pip install -q --no-deps --target /opt/data/hs-client 'hindsight-client>=0.10.1,<2' aiohttp-retry
+              chown -R hermes:hermes /opt/data/plugins /opt/data/hs-client
           volumeMounts:
             - name: hermes-t-data
               mountPath: /opt/data
@@ -142,7 +147,7 @@ spec:
             - name: HERMES_DASHBOARD_OIDC_CLIENT_ID
               value: "oauth2_hermes_t"
             - name: PYTHONPATH
-              value: "/opt/data/pydeps"
+              value: "/opt/data/hs-client"
             - name: HINDSIGHT_MODE
               value: "local_external"
             - name: HINDSIGHT_API_URL
