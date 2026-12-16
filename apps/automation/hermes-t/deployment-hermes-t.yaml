@@ -148,6 +148,8 @@ spec:
               value: "oauth2_hermes_t"
             - name: PYTHONPATH
               value: "/opt/data/hs-client"
+            - name: HINDSIGHT_BANK_ID
+              value: "hermes-t"
             - name: HINDSIGHT_MODE
               value: "local_external"
             - name: HINDSIGHT_API_URL
