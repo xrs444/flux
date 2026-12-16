@@ -307,6 +307,34 @@ card per 5-40 min on xcog1) go to alertmanager/flux cards. `gh-actions-reconcile
 workflows (Secret Scanning, version-drift) otherwise accumulate dozens of
 superseded cards between passes.
 
+**2026-12-15, after the v1.0.3 upgrade (qwen4-35b-a3b):** the sweep's PVC-only prompt
+(`hermes cron edit 980ea8699475 --prompt ...`, job state in `/opt/data/cron/jobs.json`)
+gained a retry hint: on `unknown task` from `kanban_show`/`kanban_comment`, repeat with
+`board: "ops"` and never conclude the card is missing. Cause: hermes-t's *current* board is
+`projects` (`hermes kanban boards list`), and qwen4 omits `board` on roughly half its
+comment calls (75 errors vs 53 successes in 5 h; ~7 per 3 h after the hint). The tools
+accept `board`; nothing is wrong with the cards. The prompt before the hint is saved at
+`/opt/data/cron/ops-triage-sweep.prompt.bak`. If the PVC is ever rebuilt, re-add the
+sentence from this note: *If kanban_show or kanban_comment returns "unknown task", you
+omitted the board: repeat the same call with board: "ops" (the default board is projects,
+so ids from the ops board are unknown there); never conclude a card does not exist from
+that error.*
+
+**Hermes v1.0.x gotchas (2026-12-15).** (1) The image has no PyYAML, only `ruamel.yaml`;
+the `seed-config` init containers use `ruamel` (bug: crash-loop on the first v1.0.3 roll).
+(2) The gateway runs as uid 10000 with no capabilities, so anything a `kubectl exec`
+(root) creates under `/opt/data` must be `chown`ed to 10000 or the gateway cannot open
+it: that is why the `kanban-safe` profile was "not served" (`state.db ... PermissionError
+/proc/self/fd/N`); `bootstrap-kanban-safe-profile.sh` now chowns it. (3) Commands that
+go through gateway discovery (`hermes chat`, `cron run`, `webapp --status`) fail from an
+exec'd root shell with `unsafe_control_path`; `kanban` and `cron list` are fine, and
+scheduled runs are unaffected. (4) The dashboard is deprecated: the gateway now serves
+the Webapp on the same port 9119 (`webapp:` in `config-managed.yaml`,
+`HERMES_DASHBOARD=1` removed), with the same Kanidm OIDC. (5) Kanidm OIDC client
+secrets must not contain `+`, `/` or `=`: hermes percent-encodes the secret for HTTP
+Basic and Kanidm does not decode it, so the token call returns 401 (hermes-k's
+base64 secret; rotate with `openssl rand -hex 32`). See `docs/hermes-webapp-migration.md`.
+
 ## Claude Code handoff (prompt-only)
 
 Cards needing a code/config change carry a fenced, copy-pasteable block in
