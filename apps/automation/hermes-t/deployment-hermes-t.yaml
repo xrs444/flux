@@ -86,6 +86,35 @@ spec:
               mountPath: /opt/data
             - name: hermes-t-config
               mountPath: /opt/config-seed
+        # Hindsight memory provider (2026-12-15): hermes' config selected
+        # backend: hindsight but the plugin + hindsight-client were never
+        # installed ("Provider: (none — built-in only)", zero banks). The
+        # image has no pip and the venv is ephemeral, so install both onto
+        # the persistent volume: plugin -> /opt/data/plugins/hindsight,
+        # client -> /opt/data/pydeps (on PYTHONPATH below). local_external
+        # mode only needs hindsight-client, not hindsight-embed.
+        - name: install-hindsight-plugin
+          image: nousresearch/hermes-agent:v2026.9.24
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              PY=/opt/hermes/.venv/bin/python
+              SHA=0aca9f80ec87237756c445ac27bf9e5affdc67fe
+              if [ ! -f /opt/data/plugins/hindsight/plugin.yaml ]; then
+                rm -rf /tmp/hs && mkdir /tmp/hs && cd /tmp/hs
+                git init -q && git remote add origin https://github.com/vectorize-io/hindsight
+                git fetch -q --depth 1 origin $SHA && git checkout -q FETCH_HEAD
+                mkdir -p /opt/data/plugins
+                cp -r hindsight-integrations/hermes /opt/data/plugins/hindsight
+              fi
+              $PY -m ensurepip >/dev/null 2>&1 || true
+              $PY -m pip install -q --target /opt/data/pydeps 'hindsight-client>=0.10.1,<2'
+              chown -R hermes:hermes /opt/data/plugins /opt/data/pydeps
+          volumeMounts:
+            - name: hermes-t-data
+              mountPath: /opt/data
       containers:
         - name: hermes-t
           image: nousresearch/hermes-agent:v1.0.3
@@ -112,6 +141,8 @@ spec:
               value: "https://idm.xrs444.net/oauth2/openid/oauth2_hermes_t"
             - name: HERMES_DASHBOARD_OIDC_CLIENT_ID
               value: "oauth2_hermes_t"
+            - name: PYTHONPATH
+              value: "/opt/data/pydeps"
             - name: HINDSIGHT_MODE
               value: "local_external"
             - name: HINDSIGHT_API_URL
