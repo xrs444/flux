@@ -25,6 +25,9 @@
 # purely additive and cannot restrict anything; `tools.allowed/denied`
 # is dead (never parsed). agent.disabled_toolsets is the only key that
 # actually works.
+#
+# After running this, restart the pod (kubectl -n hermes-t rollout restart
+# deploy/hermes-t) so the gateway picks the profile up.
 
 set -eu
 
@@ -33,7 +36,7 @@ HERMES=/opt/hermes/.venv/bin/hermes
 $HERMES profile create kanban-safe --no-skills --description \
   "Restricted fallback assignee for auto-specified/auto-decomposed kanban tasks. Read-only observability + kanban lifecycle tools only -- no terminal, no mcpjungle, no cronjob/delegation/computer_use. Exists so an unexpected auto-assignment can never do more than read state and comment/complete a card."
 
-$HERMES -p kanban-safe config set model.default qwen3-30b-a3b
+$HERMES -p kanban-safe config set model.default qwen4-35b-a3b
 $HERMES -p kanban-safe config set model.provider custom
 $HERMES -p kanban-safe config set model.base_url http://xcog1.lan:4000/v1
 $HERMES -p kanban-safe config set model.api_key '${LITELLM_MASTER_KEY}'
@@ -41,11 +44,14 @@ $HERMES -p kanban-safe config set model.api_key '${LITELLM_MASTER_KEY}'
 # agent.disabled_toolsets and mcp_servers aren't settable via `config set`
 # for nested/dict values in one shot -- edit the profile's config.yaml
 # directly. This mirrors exactly what was applied live 2026-09-19.
-python3 - <<'PY'
-import yaml
+# v1.0.x images ship ruamel.yaml, not PyYAML; use the venv python explicitly.
+/opt/hermes/.venv/bin/python - <<'PY'
+from ruamel.yaml import YAML
+y = YAML(typ="safe")
+y.default_flow_style = False
 path = "/opt/data/profiles/kanban-safe/config.yaml"
 with open(path) as f:
-    cfg = yaml.safe_load(f) or {}
+    cfg = y.load(f) or {}
 
 cfg.setdefault("agent", {})
 cfg["agent"]["disabled_toolsets"] = [
@@ -68,9 +74,17 @@ cfg["mcp_servers"] = {
 }
 
 with open(path, "w") as f:
-    yaml.safe_dump(cfg, f, sort_keys=False)
+    y.dump(cfg, f)
 print("kanban-safe: agent.disabled_toolsets + mcp_servers written")
 PY
+
+# The gateway runs as uid 10000 with no capabilities (CapEff=0). `profile create`
+# and the config edits above run as root via kubectl exec, so everything lands
+# root-owned and the gateway then fails with "Profile 'kanban-safe' not served:
+# state.db did not open: PermissionError ... /proc/self/fd/N" (seen 2026-12-15
+# after the v1.0.3 upgrade). Hand the profile to the gateway user.
+chown -R 10000:10000 /opt/data/profiles/kanban-safe
+echo "kanban-safe: chowned to 10000:10000"
 
 echo "=== verify: resolved CLI toolsets should be exactly kanban, memory, mcp-loki, mcp-prometheus, mcp-kubernetes ==="
 python3 - <<'PY'
