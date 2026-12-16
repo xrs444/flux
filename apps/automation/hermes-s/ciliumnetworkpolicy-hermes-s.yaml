@@ -88,3 +88,14 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
+    # Hindsight plugin install (2026-12-16): the install-hindsight-plugin
+    # initContainer fetches the plugin from github.com and hindsight-client
+    # from PyPI. Cilium policy is per-pod, so these stay open permanently.
+    - toFQDNs:
+        - matchName: github.com
+        - matchName: pypi.org
+        - matchName: files.pythonhosted.org
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

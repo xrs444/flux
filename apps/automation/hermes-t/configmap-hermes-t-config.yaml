@@ -253,11 +253,11 @@ data:
       api_key: "${LITELLM_MASTER_KEY}"
       context_length: 64000
 
-    # TEMPORARY (2026-12-16): DEBUG to find why the gateway never starts the
-    # Hindsight provider. Revert by setting level: INFO here (NOT by deleting the
-    # key: seed-config only update()s the live file, so a removed key would stay).
+    # Was DEBUG (2026-12-16) while tracing the Hindsight provider; keep the key
+    # at INFO rather than deleting it (seed-config only update()s the live file,
+    # so a removed key would leave DEBUG in place).
     logging:
-      level: DEBUG
+      level: INFO
 
     terminal:
       backend: local

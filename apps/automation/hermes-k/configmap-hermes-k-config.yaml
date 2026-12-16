@@ -72,6 +72,7 @@ data:
 
     memory:
       memory_enabled: true
+      provider: hindsight   # the key Hermes reads; `backend` is ignored
       backend: hindsight
       hindsight:
         mode: local_external
@@ -168,6 +169,7 @@ data:
 
     memory:
       memory_enabled: true
+      provider: hindsight   # the key Hermes reads; `backend` is ignored
       backend: hindsight
       hindsight:
         mode: local_external
