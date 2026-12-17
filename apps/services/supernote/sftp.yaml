@@ -42,7 +42,7 @@ spec:
     spec:
       initContainers:
         - name: gen-hostkeys
-          image: atmoz/sftp:alpine@sha256:ca1314c4343ec6ec33398e8ae065922c785bbed9dced7dc4940fb172173674df
+          image: atmoz/sftp:alpine@sha256:b56f22fe4adb2043cbbca9d2f06fca6f4fafe1cf58fc1087ae47d82f0f864427
           command:
             - sh
             - -c
@@ -54,7 +54,7 @@ spec:
             - {name: hostkeys, mountPath: /keys}
       containers:
         - name: sftp
-          image: atmoz/sftp:alpine@sha256:ca1314c4343ec6ec33398e8ae065922c785bbed9dced7dc4940fb172173674df
+          image: atmoz/sftp:alpine@sha256:b56f22fe4adb2043cbbca9d2f06fca6f4fafe1cf58fc1087ae47d82f0f864427
           # user::uid — empty password, key auth only (keys from
           # /home/worknotes/.ssh/keys/*, copied to authorized_keys at start).
           args: ["worknotes::1000"]
