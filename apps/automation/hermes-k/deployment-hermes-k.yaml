@@ -50,7 +50,7 @@ spec:
         # fixup miss. Idempotent, non-recursive, runs as root (initContainer
         # default).
         - name: seed-config
-          image: nousresearch/hermes-agent:v1.0.3
+          image: nousresearch/hermes-agent:v1.0.7
           command:
             - sh
             - -c
@@ -122,7 +122,7 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-k
-          image: nousresearch/hermes-agent:v1.0.3
+          image: nousresearch/hermes-agent:v1.0.7
           command: ["hermes", "gateway", "run"]
           ports:
             - containerPort: 8642
