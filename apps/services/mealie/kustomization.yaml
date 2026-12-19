@@ -8,7 +8,7 @@ resources:
   - deployment-mealie.yaml
   - service-mealie.yaml
   - ingressroute-mealie.yaml
-  - oauth2-sealedsecret-mealie.yaml
+  - externalsecret-oauth2-mealie.yaml
   # Storage resources
   - pvc-mealie-data.yaml
   - pvc-mealie-postgres.yaml
