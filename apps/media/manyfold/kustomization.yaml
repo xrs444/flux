@@ -6,7 +6,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - sealedsecret-manyfold-secret-key.yaml
-  - sealedsecret-manyfold-oidc.yaml
+  - externalsecret-oauth2-manyfold.yaml
   - sealedsecret-manyfold-db.yaml
   - deployment-manyfold.yaml
   - service-manyfold.yaml
