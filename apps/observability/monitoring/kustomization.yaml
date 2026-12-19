@@ -57,7 +57,7 @@ resources:
   # Sealed Secrets (must be created/sealed before deploying)
   - sealedsecret-alertmanager-config.yaml
   - sealedsecret-grafana-admin.yaml
-  - sealedsecret-grafana-oauth.yaml
+  - externalsecret-oauth2-grafana.yaml
   - sealedsecret-snmp-community.yaml
   - sealedsecret-snmp-v3-credentials.yaml
   - sealedsecret-ha-bearer-token.yaml
