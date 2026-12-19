@@ -5,7 +5,7 @@ resources:
   - namespace.yaml
   - pv-devicebackups.yaml
   - pvc-config.yaml
-  - oauth2-sealedsecret-borgwarehouse.yaml
+  - externalsecret-oauth2-borgwarehouse.yaml
   - deployment-borgwarehouse.yaml
   - service-borgwarehouse.yaml
   - service-borgwarehouse-ssh.yaml
