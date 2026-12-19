@@ -171,6 +171,18 @@ unexplained rather than assigned a cause; worth another look only if it recurs.
   exactly what happened 2026-09-21 and orphaned everything fired before it. See
   "Scheduled pulls" below.
 
+- **Infra-health cards (`infra-health-sync`, replaces the `infra-health-rollup`
+  agent cron, 2026-12-18).** `--no-agent` cron every 15 min
+  (`scripts/infra-health-sync.py`, installed to `/opt/data/scripts/` with `kubectl cp`).
+  Queries mcp-prometheus for `homeprod:<metric>:state < 2` — encoding is
+  **2 = GOOD, 1 = CAUTION, 0 = WARNING/down** (`prometheusrule-status-state.yaml`).
+  The old agent cron queried `>= 1`, i.e. it carded every *healthy* series, and let
+  the LLM build the idempotency key, producing ~420 duplicate cards that were
+  never closed. The script creates one `--triage` card per series with key
+  `infra-health:<metric>:<k=v,...>` (body marker `infra-health-key: <key>`) and
+  archives any marked card whose series is back to 2. Fails closed: if any metric
+  query fails, nothing is archived. `--dry-run` prints the plan.
+
 **`projects` cards**:
 
 - Created in `ready`, unassigned (not `triage` — no triage/enrichment sweep
