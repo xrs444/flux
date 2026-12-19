@@ -19,7 +19,6 @@ resources:
   - ./supernote
   - ./termix
   - ./vikunja
-  - ./matrix
 
 # Self-hosted-apps priority tier + even-spread preference. See
 # infrastructure/configs/priority-classes/ and the 2026-10-29 xsvr1 incident.

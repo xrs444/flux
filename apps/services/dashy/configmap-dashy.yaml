@@ -166,20 +166,6 @@ data:
             statusCheck: true
             id: 1_7_radicale
 
-      - name: Communication & Collaboration
-        icon: fas fa-comments
-        displayData:
-          collapsed: false
-          rows: 1
-        items:
-          - title: Matrix
-            description: Matrix chat homeserver (Synapse)
-            icon: hl-matrix
-            url: https://matrix.xrs444.net
-            target: newtab
-            statusCheck: true
-            id: 3_3_matrix
-
       - name: Infrastructure
         icon: fas fa-network-wired
         displayData:
