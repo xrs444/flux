@@ -33,9 +33,25 @@ spec:
 
     # Chart 8.4.0 defaults granian.workers to 1 (image default is 4, with
     # backpressure = workers). One worker made /login/ probes queue behind
-    # real requests -> liveness timeouts -> crashloop. Keep the old behaviour.
+    # real requests -> liveness timeouts -> crashloop. 4 workers fixed it but
+    # each spawned worker holds ~370Mi (no copy-on-write sharing), putting the
+    # pod at ~90% of its limit; trying 3 (2026-12-18). If /login/ probes time
+    # out again, go back to 4 and raise the memory limit.
     granian:
-      workers: 4
+      workers: 3
+
+    # Explicit resources, same values as the chart's resourcesPreset "medium"
+    # (750m/1536Mi). ~370Mi per granian worker: 4 workers hit ~1.4Gi (>90% of
+    # limit, ContainerMemoryNearLimit); 3 workers should sit near 1.1Gi.
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+        ephemeral-storage: 50Mi
+      limits:
+        cpu: 750m
+        memory: 1536Mi
+        ephemeral-storage: 2Gi
 
     # Plugins — installed in the custom image
     plugins:
@@ -80,6 +96,17 @@ spec:
         persistence:
           enabled: true
           size: 10Gi
+        # Was resourcesPreset "nano" (150m CPU / 192Mi): CPUThrottlingHigh ~28%
+        # while using only a few m on average (bursty queries/backups).
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+            ephemeral-storage: 50Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+            ephemeral-storage: 2Gi
 
     # Valkey (Redis-compatible) configuration
     # architecture: standalone — NetBox only uses valkey as a cache/RQ broker;
