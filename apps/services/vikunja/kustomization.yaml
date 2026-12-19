@@ -9,7 +9,7 @@ resources:
   - pvc-vikunja-files.yaml
   - pvc-vikunja-postgres.yaml
   - configmap-vikunja-config.yaml
-  - oauth2-sealedsecret-vikunja.yaml
+  - externalsecret-oauth2-vikunja.yaml
   - deployment-vikunja.yaml
   - service-vikunja.yaml
   - ingressroute-vikunja.yaml
