@@ -10,7 +10,7 @@ resources:
   - ingressroute-seatable.yaml
   - configmap-oauth-config.yaml
   - sealedsecret-seatable.yaml
-  - oauth2-sealedsecret-seatable.yaml
+  - externalsecret-oauth2-seatable.yaml
   - sealedsecret-seatable-license.yaml
   # Storage resources
   - pvc-seatable-data.yaml
