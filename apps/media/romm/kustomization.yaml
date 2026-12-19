@@ -12,7 +12,7 @@ resources:
   - pvc-romm-resources.yaml
   - pvc-romm-db.yaml
   - configmap-romm-env.yaml
-  - sealedsecret-romm-oauth2.yaml
+  - externalsecret-oauth2-romm.yaml
   - sealedsecret-romm-db.yaml
   - sealedsecret-romm-auth.yaml
   - deployment-romm-mariadb.yaml
