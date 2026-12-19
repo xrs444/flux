@@ -15,7 +15,7 @@ resources:
   # Secrets — seal these with kubeseal before committing real values
   - sealedsecret-windmill-postgres.yaml
   - sealedsecret-windmill-postgres-url.yaml
-  - sealedsecret-windmill-oauth.yaml
+  - externalsecret-oauth2-windmill.yaml
   - sealedsecret-windmill-ssh-key.yaml
   # SSH known_hosts for NixOS fleet (populate via ssh-keyscan before deploying)
   - configmap-windmill-known-hosts.yaml
