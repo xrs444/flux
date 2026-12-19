@@ -9,7 +9,7 @@ resources:
   - pvc-immich-photos.yaml
   # Sealed secrets
   - sealedsecret-immich-db.yaml
-  - sealedsecret-immich-config.yaml
+  - externalsecret-immich-config.yaml
   # PostgreSQL (external, not managed by Helm chart)
   - pvc-immich-db.yaml
   - deployment-immich-postgres.yaml
