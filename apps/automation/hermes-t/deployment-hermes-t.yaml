@@ -68,6 +68,10 @@ spec:
               set -e
               chown hermes:hermes /opt/data
               [ -f /opt/data/config.yaml ] || cp /opt/config-seed/config.yaml /opt/data/config.yaml
+              # Git-managed skills: overwrite on every boot (see ConfigMap).
+              mkdir -p /opt/data/skills/productivity/kanban-capture
+              cp /opt/config-seed/skill-kanban-capture.md /opt/data/skills/productivity/kanban-capture/SKILL.md
+              chown -R hermes:hermes /opt/data/skills/productivity/kanban-capture
               /opt/hermes/.venv/bin/python - <<'PY'
               # v1.0.x images ship ruamel.yaml, not PyYAML
               from ruamel.yaml import YAML
@@ -259,3 +263,5 @@ spec:
                 path: config.yaml
               - key: config-managed.yaml
                 path: config-managed.yaml
+              - key: skill-kanban-capture.md
+                path: skill-kanban-capture.md
