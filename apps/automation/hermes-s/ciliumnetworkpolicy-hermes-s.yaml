@@ -47,15 +47,6 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
-    # Matrix homeserver (synapse) — Samantha's messaging platform.
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: matrix
-            k8s:app: synapse
-      toPorts:
-        - ports:
-            - port: "8008"
-              protocol: TCP
     # xcog1 LiteLLM front door (local model). toFQDNs relies on the DNS-
     # visibility rule in baseline-dns-egress (matchPattern: "*"), same
     # composability already proven for hermes-k.

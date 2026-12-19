@@ -55,11 +55,10 @@ value:
           payload:
             type: javascript
             expr: flow_input
-          # hermes-t's Matrix home_channel — see alert-ingest__flow/flow.yaml's
-          # matrix_chat_id comment for provenance.
+          # Matrix was retired 2026-12-19 (Hermes has its own apps); empty = no notify-subscribe.
           matrix_chat_id:
             type: static
-            value: '!empvzVBpisqdknuqPo:matrix.xrs444.net'
+            value: ''
         lock: '!inline kanban_card_upsert.lock'
         language: bun
 has_on_behalf_of: false

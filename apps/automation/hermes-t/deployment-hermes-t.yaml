@@ -202,22 +202,6 @@ spec:
                 secretKeyRef:
                   name: hermes-t-config
                   key: MCP_GRAFANA_SERVER_TOKEN
-            - name: MATRIX_HOMESERVER
-              value: "http://synapse.matrix.svc.cluster.local:8008"
-            - name: MATRIX_ALLOWED_USERS
-              value: "@xrs444:matrix.xrs444.net"
-            - name: MATRIX_E2EE_MODE
-              value: "optional"
-            - name: MATRIX_ACCESS_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: hermes-t-config
-                  key: MATRIX_ACCESS_TOKEN
-            - name: MATRIX_RECOVERY_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: hermes-t-config
-                  key: MATRIX_RECOVERY_KEY
           volumeMounts:
             - name: hermes-t-data
               mountPath: /opt/data

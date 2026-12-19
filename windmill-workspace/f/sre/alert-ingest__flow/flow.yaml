@@ -77,12 +77,10 @@ value:
           payload:
             type: javascript
             expr: flow_input
-          # hermes-t's Matrix home_channel — lives in platforms.matrix.home_channel
-          # on the PVC's config.yaml (bug-936: platforms: isn't in the git
-          # ConfigMap), copied from the live config read 2026-09-15.
+          # Matrix was retired 2026-12-19 (Hermes has its own apps); empty = no notify-subscribe.
           matrix_chat_id:
             type: static
-            value: '!empvzVBpisqdknuqPo:matrix.xrs444.net'
+            value: ''
         lock: '!inline kanban_card_upsert.lock'
         language: bun
     - id: route_alert

@@ -36,7 +36,6 @@ APPS = [
     {"name": "romm",           "client_id": "oauth2_romm",           "redirect_uri": "https://romm.xrs444.net/oauth/callback",                                     "scopes": "openid profile email"},
     {"name": "audiobookshelf", "client_id": "oauth2_audiobookshelf", "redirect_uri": "https://audiobookshelf.xrs444.net/audiobookshelf/auth/openid/callback",      "scopes": "openid profile email"},
     {"name": "booklore",       "client_id": "oauth2_booklore",       "redirect_uri": "https://booklore.xrs444.net/oauth2-callback",                                "scopes": "openid profile email"},
-    {"name": "matrix",         "client_id": "oauth2_matrix",         "redirect_uri": "https://matrix.xrs444.net/_synapse/client/oidc/callback",                   "scopes": "openid profile email"},
     {"name": "seatable",       "client_id": "oauth2_seatable",       "redirect_uri": "https://seatable.xrs444.net/oauth/callback/",                                "scopes": "openid profile email"},
     {"name": "linkwarden",     "client_id": "oauth2_linkwarden",     "redirect_uri": "https://linkwarden.xrs444.net/api/v1/auth/callback/keycloak",                "scopes": "openid profile email"},
     {"name": "termix",         "client_id": "oauth2_termix",         "redirect_uri": "https://termix.xrs444.net/users/oidc/callback",                             "scopes": "openid profile email"},
