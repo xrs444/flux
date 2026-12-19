@@ -8,7 +8,7 @@ resources:
   - deployment-booklore.yaml
   - service-booklore.yaml
   - ingressroute-booklore.yaml
-  - externalsecret-oauth2-booklore.yaml
+  - oauth2-sealedsecret-booklore.yaml
   # Longhorn storage
   - pvc-booklore-config.yaml
   - pvc-booklore-data.yaml
