@@ -10,4 +10,4 @@ resources:
   - service-guacd.yaml
   - pvc-termix-data.yaml
   - ingressroute-termix.yaml
-  - sealedsecret-termix-oidc.yaml
+  - externalsecret-oauth2-termix.yaml
