@@ -7,7 +7,7 @@ kind: Kustomization
 namespace: craftycontroller
 resources:
   - namespace.yaml
-  - oauth2-proxy-sealedsecret-craftycontroller.yaml
+  - externalsecret-oauth2-craftycontroller.yaml
   - helmrelease.yaml
   - helmrelease-craftycontroller-oauth2.yaml
   - ingressroute-craftycontroller-oauth2.yaml
