@@ -9,7 +9,7 @@ resources:
   # Secrets — NetBox
   - sealedsecret-netbox.yaml
   - sealedsecret-superuser.yaml
-  - oauth2-sealedsecret-netbox.yaml
+  - externalsecret-oauth2-netbox.yaml
   - sealedsecret-oidc-config.yaml
   - sealedsecret-api-token-peppers.yaml
 
