@@ -19,4 +19,4 @@ resources:
   - pvc-audiobookshelf-nonfiction.yaml
   - pvc-audiobookshelf-adult.yaml
   # Auth
-  - oauth2-sealedsecret-audiobookshelf.yaml
+  - externalsecret-oauth2-audiobookshelf.yaml
