@@ -1890,7 +1890,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "homeprod:net:state{instance=\"172.18.6.68\"}",
+          "expr": "homeprod:net:state{instance=\"172.18.4.125\"}",
           "legendFormat": ""
         }
       ]
