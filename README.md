@@ -154,6 +154,5 @@ flux reconcile kustomization flux-system --with-source
 - ~~Add Apprise to feed to Ntfy~~ ✅ Done - see [docs/APPRISE_SETUP.md](docs/APPRISE_SETUP.md)
 - BorgWarehouse for Borg backups
 - Immich
-- Configure Garage
 - Audiobookshelf
 - Configure Jitsi
