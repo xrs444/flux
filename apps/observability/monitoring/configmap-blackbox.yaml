@@ -25,6 +25,20 @@ data:
           tls_config:
             insecure_skip_verify: false
 
+      http_reachable_tls:
+        # Like http_2xx_tls but also treats 401/403/404 as "up": the service
+        # answered over valid TLS but gates or has no content at "/" (loki 401,
+        # grafana 403 from the blackbox pod's non-LAN source IP).
+        prober: http
+        timeout: 5s
+        http:
+          valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+          valid_status_codes: [200, 201, 202, 204, 301, 302, 401, 403, 404]
+          follow_redirects: true
+          preferred_ip_protocol: "ip4"
+          tls_config:
+            insecure_skip_verify: false
+
       tcp_connect:
         prober: tcp
         timeout: 5s
