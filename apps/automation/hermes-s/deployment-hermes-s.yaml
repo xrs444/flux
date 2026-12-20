@@ -44,7 +44,7 @@ spec:
         # locking out anything that isn't the primary owner. Idempotent,
         # non-recursive, runs as root (initContainer default).
         - name: seed-config
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           command:
             - sh
             - -c
@@ -116,7 +116,7 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-s
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           command: ["hermes", "gateway", "run"]
           ports:
             - containerPort: 8642

@@ -60,7 +60,7 @@ spec:
         # already granted correct group ownership recursively at mount
         # time; only the top-level directory's owner was ever wrong.
         - name: seed-config
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           command:
             - sh
             - -c
@@ -136,7 +136,7 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-t
-          image: nousresearch/hermes-agent:v1.0.7
+          image: nousresearch/hermes-agent:v1.0.8
           command: ["hermes", "gateway", "run"]
           ports:
             - containerPort: 8642
