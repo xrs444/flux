@@ -34,8 +34,8 @@ jobs:
           helm repo add cilium https://helm.cilium.io
           helm repo add traefik https://traefik.github.io/charts
           helm repo add oauth2-proxy https://oauth2-proxy.github.io/manifests
-          helm repo add netbox https://charts.netbox.dev
-          helm repo add rm3l https://helm.rm3l.org
+          helm repo add netbox https://charts.netbox.oss.netboxlabs.com
+          helm repo add rm3l https://helm-charts.rm3l.org
           helm repo add warpgate https://charts.warpgate.dev 2>/dev/null || true
           helm repo update
 
