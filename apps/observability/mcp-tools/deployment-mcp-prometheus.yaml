@@ -40,9 +40,14 @@ spec:
       labels:
         app: mcp-prometheus
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mcp-prometheus
           image: ghcr.io/pab1it0/prometheus-mcp-server:1.6.2
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - containerPort: 8080
               name: http

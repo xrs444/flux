@@ -47,6 +47,9 @@ spec:
         app: mcp-kubernetes
     spec:
       serviceAccountName: mcp-kubernetes
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mcp-kubernetes
           image: ghcr.io/containers/kubernetes-mcp-server:v0.1.3
