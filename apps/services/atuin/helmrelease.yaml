@@ -21,6 +21,19 @@ spec:
   upgrade:
     remediation:
       retries: 3
+  # Single replica on a ReadWriteOnce volume: the chart's default RollingUpdate
+  # deadlocks (new pod on another node = Multi-Attach, old pod never released).
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: atuin
+            patch: |
+              - op: add
+                path: /spec/strategy
+                value:
+                  type: Recreate
   valuesFrom:
     - kind: Secret
       name: atuin-postgresql
