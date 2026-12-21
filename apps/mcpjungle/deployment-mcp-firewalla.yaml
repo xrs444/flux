@@ -27,8 +27,13 @@ spec:
       labels:
         app: mcp-firewalla
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mcp-firewalla
+          securityContext:
+            allowPrivilegeEscalation: false
           image: amittell/firewalla-mcp-server:2.1.1
           ports:
             - containerPort: 8080

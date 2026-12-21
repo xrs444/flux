@@ -27,8 +27,13 @@ spec:
       labels:
         app: mcp-omada
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mcp-omada
+          securityContext:
+            allowPrivilegeEscalation: false
           image: jmtvms/tplink-omada-mcp:v0.15.0
           ports:
             - containerPort: 8080

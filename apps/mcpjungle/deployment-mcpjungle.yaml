@@ -44,8 +44,13 @@ spec:
       labels:
         app: mcpjungle
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mcpjungle
+          securityContext:
+            allowPrivilegeEscalation: false
           # Pinned by digest, not the floating :0.4.5-stdio tag.
           # build-mcpjungle-image.yml reuses that same tag on every build (no
           # version bump). Confirmed live: even with imagePullPolicy: Always,
