@@ -51,6 +51,11 @@ spec:
           ports:
             - containerPort: 8000
               name: http
+          env:
+            # apprise-api defaults to cpu_count*2+1 gunicorn workers; on a 10-CPU
+            # node that is 21 workers and OOMKills the 1Gi limit at startup.
+            - name: APPRISE_WORKER_COUNT
+              value: "4"
           # apprise-api's tag-routed /notify/<key> endpoint reads from its own internal
           # persistent store (populated only via POST /add/<key>), not from CONFIG_DIR
           # directly — dropping apprise.yml on disk (render-config init container) is not
