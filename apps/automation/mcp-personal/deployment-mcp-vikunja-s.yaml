@@ -22,8 +22,13 @@ spec:
       labels:
         app: mcp-vikunja-s
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: preflight
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
           command:
             - sh
@@ -47,6 +52,8 @@ spec:
                   key: VIKUNJA_API_TOKEN
       containers:
         - name: mcp-vikunja-s
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
           command: ["supergateway"]
           args:

@@ -63,12 +63,17 @@ spec:
       labels:
         app: mcp-caldav-t
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         # Fail fast on a bad credential. The /healthz readiness probe can't
         # catch this: supergateway doesn't spawn caldav-mcp until a request
         # arrives, and caldav-mcp's own exit-on-auth-failure happens inside
         # that lazily-spawned child, invisible to Kubernetes.
         - name: preflight
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
           command:
             - sh
@@ -91,6 +96,8 @@ spec:
                   key: CALDAV_PASSWORD
       containers:
         - name: mcp-caldav-t
+          securityContext:
+            allowPrivilegeEscalation: false
           # Pinned by digest, not a floating tag — same rationale as
           # ../../mcpjungle/deployment-mcpjungle.yaml (the cluster's Spegel
           # P2P registry mirror served a stale digest under a reused tag).
