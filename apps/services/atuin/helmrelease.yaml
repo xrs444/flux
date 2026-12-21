@@ -37,6 +37,11 @@ spec:
 
     podSecurityContext:
       fsGroup: 65534
+      seccompProfile:
+        type: RuntimeDefault
+
+    securityContext:
+      allowPrivilegeEscalation: false
 
     atuin:
       openRegistration: true

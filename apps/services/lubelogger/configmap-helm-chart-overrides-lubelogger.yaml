@@ -222,10 +222,13 @@ data:
     # -- Labels to be added to the pods.
     podLabels: {}
 
-    podSecurityContext: {}
+    podSecurityContext:
+      seccompProfile:
+        type: RuntimeDefault
       # fsGroup: 2000
 
-    securityContext: {}
+    securityContext:
+      allowPrivilegeEscalation: false
       # capabilities:
       #   drop:
       #   - ALL
