@@ -19,9 +19,6 @@ spec:
       labels:
         app: apprise
     spec:
-      securityContext:
-        seccompProfile:
-          type: RuntimeDefault
       initContainers:
         # Render ${NTFY_APPRISE_PASSWORD} in the config template into a writable
         # emptyDir volume. Apprise API does not support env var substitution
@@ -29,8 +26,6 @@ spec:
         # is used here. The rendered /config dir is also writable, which fixes
         # CONFIG_PERMISSION_ISSUE in the Apprise health status.
         - name: render-config
-          securityContext:
-            allowPrivilegeEscalation: false
           image: alpine:3.25
           command:
             - sh
@@ -52,8 +47,6 @@ spec:
               mountPath: /config
       containers:
         - name: apprise
-          securityContext:
-            allowPrivilegeEscalation: false
           image: caronc/apprise:2.4.0
           ports:
             - containerPort: 8000
