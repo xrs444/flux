@@ -21,8 +21,12 @@ spec:
     spec:
       securityContext:
         fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: scanopy
+          securityContext:
+            allowPrivilegeEscalation: false
           # TODO: pin to a real released tag before deploying — see
           # https://github.com/scanopy/scanopy/releases (never ship :latest).
           # Pinned (digest-verified identical to the previously-running
@@ -91,6 +95,8 @@ spec:
             periodSeconds: 10
             failureThreshold: 3
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:17-alpine # Scanopy requires PostgreSQL 17
           ports:
             - containerPort: 5432
