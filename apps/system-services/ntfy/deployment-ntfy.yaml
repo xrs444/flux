@@ -19,8 +19,13 @@ spec:
       labels:
         app: ntfy
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: setup-users
+          securityContext:
+            allowPrivilegeEscalation: false
           image: binwiederhier/ntfy:v2.38.4
           command:
             - sh
@@ -77,6 +82,8 @@ spec:
               subPath: lib
       containers:
         - name: ntfy
+          securityContext:
+            allowPrivilegeEscalation: false
           image: binwiederhier/ntfy:v2.38.4
           command:
             - ntfy
