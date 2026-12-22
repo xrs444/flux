@@ -17,3 +17,12 @@ resources:
   - ./ciliumnetworkpolicy-printventory.yaml
   - ./helmrelease-oauth2-proxy.yaml
   - ./ingressroute-printventory.yaml
+  - ./pv-printventory-inbox.yaml
+  - ./deployment-sorter.yaml
+  - ./ciliumnetworkpolicy-sorter.yaml
+
+configMapGenerator:
+  - name: sorter-code
+    namespace: printventory
+    files:
+      - sorter/sorter.py

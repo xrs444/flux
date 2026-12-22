@@ -1,0 +1,32 @@
+# Syncthing's data on xsvr1; the sorter mounts only the 3D print inbox folder (subPath).
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: printventory-inbox-nfs
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 172.20.3.201
+    path: /zfs/users/syncthing
+  mountOptions:
+    - vers=4.1
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: printventory-inbox
+  namespace: printventory
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: printventory-inbox-nfs
+  resources:
+    requests:
+      storage: 1Ti

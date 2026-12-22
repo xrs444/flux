@@ -1,0 +1,65 @@
+# Files 3D prints from the Syncthing inbox into the library. See sorter/sorter.py.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sorter
+  namespace: printventory
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: sorter
+  template:
+    metadata:
+      labels:
+        app: sorter
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000 # Syncthing's uid, which owns the inbox files
+        runAsGroup: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: sorter
+          image: python:3.13-alpine
+          command: ["python3", "-B", "-u", "/app/sorter.py"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: code
+              mountPath: /app
+            - name: inbox
+              mountPath: /inbox
+              subPath: xrs444/3dinbox
+            - name: library
+              mountPath: /library
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: code
+          configMap:
+            name: sorter-code
+        - name: inbox
+          persistentVolumeClaim:
+            claimName: printventory-inbox
+        - name: library
+          persistentVolumeClaim:
+            claimName: printventory-library
+        - name: tmp
+          emptyDir:
+            sizeLimit: 8Gi

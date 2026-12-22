@@ -1,0 +1,15 @@
+# The sorter handles untrusted downloads and needs no network at all.
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: sorter-deny-all
+  namespace: printventory
+spec:
+  endpointSelector:
+    matchLabels:
+      app: sorter
+  ingress:
+    - {}
+  egress:
+    - {}
