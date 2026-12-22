@@ -382,14 +382,6 @@ data:
             statusCheck: true
             id: 6_1_lubelogger
 
-          - title: Manyfold
-            description: 3D print file manager
-            icon: fas fa-cube
-            url: https://manyfold.xrs444.net
-            target: newtab
-            statusCheck: true
-            id: 6_2_manyfold
-
       - name: Smart Home
         icon: fas fa-home
         displayData:

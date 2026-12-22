@@ -193,7 +193,6 @@ configMapGenerator:
       - dashboards/app-immich.json
       - dashboards/app-linkwarden.json
       - dashboards/app-lubelogger.json
-      - dashboards/app-manyfold.json
       - dashboards/app-mealie.json
       - dashboards/app-netbox.json
       - dashboards/app-ntfy.json

@@ -148,7 +148,6 @@ flux reconcile kustomization flux-system --with-source
 - Move PV/PVCs from storage folder to the relevant app folder.
 - Configure Longhorn groups for backup
 - Confgure Atuin backup to NFS
-- Set up storage for Manyfold
 - Migrate Freepbx from existing VM
 - Build Dashy dashboard
 - ~~Add Apprise to feed to Ntfy~~ ✅ Done - see [docs/APPRISE_SETUP.md](docs/APPRISE_SETUP.md)

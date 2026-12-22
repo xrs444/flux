@@ -39,7 +39,6 @@ APPS = [
     {"name": "seatable",       "client_id": "oauth2_seatable",       "redirect_uri": "https://seatable.xrs444.net/oauth/callback/",                                "scopes": "openid profile email"},
     {"name": "linkwarden",     "client_id": "oauth2_linkwarden",     "redirect_uri": "https://linkwarden.xrs444.net/api/v1/auth/callback/keycloak",                "scopes": "openid profile email"},
     {"name": "termix",         "client_id": "oauth2_termix",         "redirect_uri": "https://termix.xrs444.net/users/oidc/callback",                             "scopes": "openid profile email"},
-    {"name": "manyfold",       "client_id": "oauth2_manyfold",       "redirect_uri": "https://manyfold.xrs444.net/users/auth/openid_connect/callback",             "scopes": "openid profile email"},
     {"name": "windmill",       "client_id": "oauth2_windmill",       "redirect_uri": "https://windmill.xrs444.net/user/login_callback/kanidm",                    "scopes": "openid profile email"},
     {"name": "longhorn",       "client_id": "oauth2_longhorn",       "redirect_uri": "https://longhorn.xrs444.net/oauth2/callback",                               "scopes": "openid profile email groups"},
 ]
