@@ -145,6 +145,8 @@ spec:
                       -d @/etc/syncthing-desired/devices.json "$API/rest/config/devices"
                     curl -sf -X PUT -H "X-API-Key: ${SYNCTHING_API_KEY}" -H "Content-Type: application/json" \
                       -d @/etc/syncthing-desired/folder.json "$API/rest/config/folders/xrs444-obsidian"
+                    curl -sf -X PUT -H "X-API-Key: ${SYNCTHING_API_KEY}" -H "Content-Type: application/json" \
+                      -d @/etc/syncthing-desired/folder-3dinbox.json "$API/rest/config/folders/xrs444-3dinbox"
                     echo "Syncthing config reconciled."
           volumeMounts:
             - name: data
