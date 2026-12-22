@@ -38,6 +38,8 @@ resources:
   # Samba AD DC health (pod + LDAP reachability)
   - probe-samba-dc.yaml
   - prometheusrule-samba-dc.yaml
+  - probe-vocibuild-ssh.yaml
+  - prometheusrule-vocibuild.yaml
   # xcog1 family-agent LLM host health (node + LiteLLM liveliness + disk) — D11
   - probe-xcog1-litellm.yaml
   - prometheusrule-xcog1.yaml

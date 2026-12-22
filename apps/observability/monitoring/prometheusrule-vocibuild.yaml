@@ -1,0 +1,35 @@
+---
+# Alert when the aarch64 build host (vocibuild) is unreachable over the tailnet.
+# See probe-vocibuild-ssh.yaml. While this fires, Build and Deploy, the Flake
+# Lock Updater and the Vulnix scan all fail for every aarch64 host.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: vocibuild
+  namespace: monitoring
+  labels:
+    app: kube-prometheus-stack
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: vocibuild
+      interval: 1m
+      rules:
+        - alert: VocibuildSshUnreachable
+          expr: |
+            probe_success{
+              job="blackbox-vocibuild-ssh",
+              instance="100.104.72.47:22"
+            } == 0
+          for: 10m
+          labels:
+            severity: critical
+            category: infra
+          annotations:
+            summary: "vocibuild (aarch64 builder) unreachable over Tailscale"
+            description: >
+              TCP probe to vocibuild sshd (100.104.72.47:22) has failed for 10 minutes.
+              Check on xfw (pi@172.20.1.250): `ip rule | grep 'lookup 52'` and
+              `ip -4 route show table 52` (must list tailnet peers; empty = broken),
+              and `sudo docker exec tailscale tailscale ping 100.104.72.47`.
+              Fix that worked on 2026-12-22: `sudo docker restart tailscale`.

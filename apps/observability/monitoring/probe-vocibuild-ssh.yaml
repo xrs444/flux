@@ -1,0 +1,29 @@
+---
+# Blackbox TCP probe for vocibuild's sshd over the tailnet (100.104.72.47:22).
+# vocibuild is the only native aarch64 builder; CI reaches it through xfw's
+# Tailscale subnet router. On 2026-12-21 xfw's tailscale routing table (52)
+# was left empty after an ip-rule wipe, so tailnet traffic fell out the WAN and
+# every ARM build failed until noticed. This probe goes through the same xfw
+# path, so it catches that failure mode. Feeds the VocibuildSshUnreachable rule.
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: vocibuild-ssh
+  namespace: monitoring
+  labels:
+    app: blackbox
+    release: kube-prometheus-stack
+spec:
+  interval: 1m
+  scrapeTimeout: 10s
+  module: tcp_connect
+  prober:
+    url: blackbox:9115
+    scheme: http
+    path: /probe
+  targets:
+    staticConfig:
+      static:
+        - 100.104.72.47:22
+      labels:
+        job: blackbox-vocibuild-ssh
