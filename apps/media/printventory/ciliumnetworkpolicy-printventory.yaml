@@ -1,0 +1,21 @@
+# Only Traefik (which enforces SSO) may reach the pod. Hermes gets /mcp access later.
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: printventory-ingress
+  namespace: printventory
+spec:
+  endpointSelector:
+    matchLabels:
+      app: printventory
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+      toPorts:
+        - ports:
+            - port: "5000"
+              protocol: TCP
+    - fromEntities:
+        - host

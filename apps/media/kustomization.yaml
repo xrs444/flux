@@ -12,6 +12,7 @@ resources:
   - ./lidarr
   - ./romm
   - ./booklore
+  - ./printventory
 
 # arr/media-stack priority tier (most replaceable, first evicted under node
 # memory pressure) + even-spread preference across nodes. See

@@ -1,0 +1,69 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: printventory
+  namespace: printventory
+spec:
+  # 0 until the database is migrated from xlt1-t into printventory-data.
+  replicas: 0
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: printventory
+  template:
+    metadata:
+      labels:
+        app: printventory
+    spec:
+      containers:
+        - name: printventory
+          image: printventory/printventory:3.0.6
+          ports:
+            - name: http
+              containerPort: 5000
+          env:
+            - name: STL_HOME
+              value: /mnt/models
+            - name: PRINTVENTORY_ENV_OVERRIDES_SETTINGS
+              value: "1"
+          resources:
+            requests:
+              cpu: 200m
+              memory: 1Gi
+            limits:
+              memory: 6Gi
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /root/.config/printventory
+            - name: library
+              mountPath: /mnt/models
+              subPath: Prints
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: printventory-data
+        - name: library
+          persistentVolumeClaim:
+            claimName: printventory-library
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi

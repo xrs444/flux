@@ -1,0 +1,53 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: printventory-auth
+  namespace: printventory
+spec:
+  forwardAuth:
+    address: http://oauth2-proxy-printventory.printventory.svc.cluster.local:4180/oauth2/auth
+    trustForwardHeader: true
+    authResponseHeaders:
+      - X-Auth-Request-User
+      - X-Auth-Request-Email
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: printventory-errors
+  namespace: printventory
+spec:
+  errors:
+    status:
+      - "401-403"
+    query: "/oauth2/sign_in?rd={url}"
+    service:
+      name: oauth2-proxy-printventory
+      port: 4180
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: printventory
+  namespace: printventory
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # OAuth2 callback/sign-in endpoints, served by the Printventory oauth2-proxy
+    - match: Host(`printventory.xrs444.net`) && PathPrefix(`/oauth2/`)
+      kind: Rule
+      services:
+        - name: oauth2-proxy-printventory
+          port: 4180
+    - match: Host(`printventory.xrs444.net`)
+      kind: Rule
+      middlewares:
+        - name: printventory-errors
+        - name: printventory-auth
+      services:
+        - name: printventory
+          port: 5000
+  tls:
+    secretName: letsencrypt-wildcard-cert-xrs444.net

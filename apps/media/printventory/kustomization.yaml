@@ -1,0 +1,18 @@
+# Printventory - 3D print library (server mode). Replaced Manyfold.
+# Upstream has no login, so oauth2-proxy (Kanidm oauth2_printventory) sits in front
+# and a CiliumNetworkPolicy blocks direct access to the pod (its /mcp can edit data).
+# Design: HomeProd docs/3dprint-autosort-plan.md
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ./namespace.yaml
+  - ./externalsecret-oauth2-printventory.yaml
+  - ./pv-printventory-library.yaml
+  - ./pvc-printventory.yaml
+  - ./deployment-printventory.yaml
+  - ./service-printventory.yaml
+  - ./ciliumnetworkpolicy-printventory.yaml
+  - ./helmrelease-oauth2-proxy.yaml
+  - ./ingressroute-printventory.yaml

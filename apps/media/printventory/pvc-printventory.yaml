@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: printventory-library
+  namespace: printventory
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: printventory-library-nfs
+  resources:
+    requests:
+      storage: 1Ti
+---
+# SQLite database, thumbnails and its automatic backups (database is ~460MB).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: printventory-data
+  namespace: printventory
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn-retain
+  resources:
+    requests:
+      storage: 10Gi

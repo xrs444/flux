@@ -382,6 +382,14 @@ data:
             statusCheck: true
             id: 6_1_lubelogger
 
+          - title: Printventory
+            description: 3D print library
+            icon: fas fa-cube
+            url: https://printventory.xrs444.net
+            target: newtab
+            statusCheck: false
+            id: 6_2_printventory
+
       - name: Smart Home
         icon: fas fa-home
         displayData:
