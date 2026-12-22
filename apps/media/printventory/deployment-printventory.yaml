@@ -25,6 +25,8 @@ spec:
             - name: http
               containerPort: 5000
           env:
+            - name: PRINTVENTORY_DB_PATH
+              value: /root/.config/printventory/data/printventory.db
             - name: STL_HOME
               value: /mnt/models
             - name: PRINTVENTORY_ENV_OVERRIDES_SETTINGS
