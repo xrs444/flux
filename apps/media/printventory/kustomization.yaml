@@ -8,6 +8,7 @@ kind: Kustomization
 
 resources:
   - ./namespace.yaml
+  - ./configmap-printventory.yaml
   - ./externalsecret-oauth2-printventory.yaml
   - ./pv-printventory-library.yaml
   - ./pvc-printventory.yaml

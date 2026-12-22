@@ -1,0 +1,10 @@
+# Printventory detects a container by /.dockerenv or "docker" in its cgroup. Neither exists
+# under containerd, and without one it rejects /mnt/models ("requires UNC paths").
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: printventory-dockerenv
+  namespace: printventory
+data:
+  dockerenv: ""

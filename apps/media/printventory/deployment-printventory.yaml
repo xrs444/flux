@@ -57,7 +57,14 @@ spec:
               subPath: Prints
             - name: shm
               mountPath: /dev/shm
+            - name: dockerenv
+              mountPath: /.dockerenv
+              subPath: dockerenv
+              readOnly: true
       volumes:
+        - name: dockerenv
+          configMap:
+            name: printventory-dockerenv
         - name: data
           persistentVolumeClaim:
             claimName: printventory-data
