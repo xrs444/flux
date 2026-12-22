@@ -606,7 +606,10 @@ that watches everything else — nothing else watches it.
 
 **Vulnix CVE feed** (`f/sre/vulnix-kanban`): the nix repo's weekly Vulnix CVE
 Scan workflow posts packages with a CVE >= 9 to this Windmill script
-(repo secret `WINDMILL_VULNIX_TOKEN`). One `ops` triage card per package
+(a Windmill webhook token scoped to `jobs:run:scripts:f/sre/vulnix-kanban`,
+held in the nix repo's sops as `windmill_vulnix_token` and read by the runner
+from `/run/secrets`; the token's owner must be a member of the Windmill
+workspace, otherwise it gets a bare 401). One `ops` triage card per package
 (`vulnix:<pname>`, `feed: vulnix` in the body); cards for packages a complete
 scan no longer reports are archived. Dismiss false positives in
 `nix/.github/vulnix-whitelist.toml`, or the next scan re-creates the card.
