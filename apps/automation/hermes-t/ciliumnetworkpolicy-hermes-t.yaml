@@ -62,6 +62,14 @@ spec:
     # xcog1 LiteLLM front door (local model). toFQDNs relies on the DNS-
     # visibility rule in baseline-dns-egress (matchPattern: "*"), same
     # composability already proven for hermes-k/-s.
+    # Apprise: 3D print category proposals (scripts/print-categories.py).
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: apprise
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
     - toFQDNs:
         - matchName: xcog1.lan
       toPorts:

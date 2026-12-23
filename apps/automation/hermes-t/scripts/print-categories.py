@@ -7,9 +7,11 @@
   print-categories.py no NAME    reject; the models stay in _Unsorted
   print-categories.py rename NAME NEW
 """
-import json, os, re, sys
+import json, os, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
+# Apprise tag "alerts" reaches only the xrs444 ntfy topic.
+APPRISE = os.environ.get("APPRISE_URL", "http://apprise.apprise.svc.cluster.local:8000/notify/apprise")
 STATE = Path(os.environ.get("PRINT_SORTER_STATE", "/opt/print-sorter"))
 
 
@@ -36,6 +38,13 @@ def describe(name, folders):
     return f"- {safe(name)}: {', '.join(safe(f) for f in folders[:3])}{more}"
 
 
+def send(title, body):
+    data = urllib.parse.urlencode({"title": title, "body": body, "tag": "alerts"}).encode()
+    with urllib.request.urlopen(APPRISE, data=data, timeout=20) as r:
+        if r.status != 200:  # 204 means apprise had nothing to send to
+            raise OSError(f"apprise returned {r.status}")
+
+
 def main(argv):
     proposals = read("proposals.json", {})
     command = argv[0] if argv else "notify"
@@ -43,9 +52,10 @@ def main(argv):
         seen = read("announced.json", [])
         new = [n for n in proposals if n not in seen]
         if new:
-            print("New 3D print categories proposed. In Hermes-t say yes, no or rename:")
-            print("\n".join(describe(n, proposals[n]) for n in new))
-            write("announced.json", seen + new)
+            body = "\n".join(describe(n, proposals[n]) for n in new)
+            send("New 3D print categories: tell Hermes-t yes, no or rename", body)
+            write("announced.json", seen + new)  # only after a successful send
+            print(body)
     elif command == "list":
         print("\n".join(describe(n, f) for n, f in proposals.items()) or "No open proposals.")
     elif command in ("yes", "no", "rename") and len(argv) == (3 if command == "rename" else 2):
