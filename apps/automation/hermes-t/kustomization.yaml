@@ -16,3 +16,4 @@ resources:
   - servicemonitor-hermes-t.yaml
   - ingressroute-hermes-t.yaml
   - ciliumnetworkpolicy-hermes-t.yaml
+  - externalsecret-eso-check.yaml
