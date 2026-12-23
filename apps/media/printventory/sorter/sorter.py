@@ -228,6 +228,9 @@ class Sorter:
                 extract(members[0], tmp)
                 files = [(p, str(p.relative_to(tmp))) for p in sorted(Path(tmp).rglob("*")) if p.is_file()]
                 name = re.sub(r"[-_ ]?(model|print)_files$", "", members[0].stem)
+                tops = {Path(rel).parts[0] for _, rel in files}
+                if len(tops) == 1 and all(len(Path(rel).parts) > 1 for _, rel in files):
+                    files = [(p, str(Path(*Path(rel).parts[1:]))) for p, rel in files]  # no x/x/
                 self.file_item(name, files, members[0].name, urls[:1])
         else:
             stems = [clean(p.stem) for p in members]

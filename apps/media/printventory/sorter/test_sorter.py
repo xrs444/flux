@@ -94,6 +94,11 @@ class SorterTest(unittest.TestCase):
         self.assertEqual(os.listdir(self.inbox), [])
         self.assertIn("example.com", (self.lib / ".sorter" / "moves.jsonl").read_text())
 
+    def test_single_top_folder_is_flattened(self):
+        self.zip("lib-master.zip", {"lib-master/a.scad": "a", "lib-master/sub/b.scad": "b"})
+        self.run_once()
+        self.assertEqual(self.tree("CAD"), ["_Unsorted/lib-master/a.scad", "_Unsorted/lib-master/sub/b.scad"])
+
     def test_corrupt_zip_rejected(self):
         self.put("broken.zip", b"not a zip")
         self.run_once()
