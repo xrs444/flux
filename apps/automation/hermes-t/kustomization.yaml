@@ -8,6 +8,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - pvc-hermes-t-data.yaml
+  - pv-print-sorter-state.yaml
   - configmap-hermes-t-config.yaml
   - externalsecret-hermes-t-config.yaml
   - rbac-windmill-runner-exec.yaml
@@ -16,3 +17,8 @@ resources:
   - servicemonitor-hermes-t.yaml
   - ingressroute-hermes-t.yaml
   - ciliumnetworkpolicy-hermes-t.yaml
+configMapGenerator:
+  - name: hermes-t-print-categories
+    namespace: hermes-t
+    files:
+      - scripts/print-categories.py

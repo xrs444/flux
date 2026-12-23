@@ -1,0 +1,32 @@
+# Only the 3D print sorter's state folder (proposals / decisions), not the library.
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: print-sorter-state-nfs
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  nfs:
+    server: 172.20.3.201
+    path: /zfs/documents/3dprints/.sorter
+  mountOptions:
+    - vers=4.1
+    - hard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: print-sorter-state
+  namespace: hermes-t
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: print-sorter-state-nfs
+  resources:
+    requests:
+      storage: 1Gi

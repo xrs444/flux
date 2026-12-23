@@ -72,6 +72,10 @@ spec:
               mkdir -p /opt/data/skills/productivity/kanban-capture
               cp /opt/config-seed/skill-kanban-capture.md /opt/data/skills/productivity/kanban-capture/SKILL.md
               chown -R hermes:hermes /opt/data/skills/productivity/kanban-capture
+              mkdir -p /opt/data/skills/productivity/print-categories /opt/data/scripts
+              cp /opt/config-seed/skill-print-categories.md /opt/data/skills/productivity/print-categories/SKILL.md
+              cp /opt/print-categories/print-categories.py /opt/data/scripts/print-categories.py
+              chown -R hermes:hermes /opt/data/skills/productivity/print-categories /opt/data/scripts/print-categories.py
               /opt/hermes/.venv/bin/python - <<'PY'
               # v1.0.x images ship ruamel.yaml, not PyYAML
               from ruamel.yaml import YAML
@@ -90,6 +94,8 @@ spec:
               mountPath: /opt/data
             - name: hermes-t-config
               mountPath: /opt/config-seed
+            - name: print-categories
+              mountPath: /opt/print-categories
         # Hindsight memory provider (2026-12-15): hermes' config selected
         # backend: hindsight but the plugin + hindsight-client were never
         # installed ("Provider: (none — built-in only)", zero banks). The
@@ -205,6 +211,8 @@ spec:
           volumeMounts:
             - name: hermes-t-data
               mountPath: /opt/data
+            - name: print-sorter
+              mountPath: /opt/print-sorter
           resources:
             requests:
               cpu: 250m
@@ -236,6 +244,12 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
       volumes:
+        - name: print-categories
+          configMap:
+            name: hermes-t-print-categories
+        - name: print-sorter
+          persistentVolumeClaim:
+            claimName: print-sorter-state
         - name: hermes-t-data
           persistentVolumeClaim:
             claimName: hermes-t-data
@@ -249,3 +263,5 @@ spec:
                 path: config-managed.yaml
               - key: skill-kanban-capture.md
                 path: skill-kanban-capture.md
+              - key: skill-print-categories.md
+                path: skill-print-categories.md
