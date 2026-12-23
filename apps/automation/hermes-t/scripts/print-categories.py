@@ -60,6 +60,10 @@ def main(argv):
         print("\n".join(describe(n, f) for n, f in proposals.items()) or "No open proposals.")
     elif command in ("yes", "no", "rename") and len(argv) == (3 if command == "rename" else 2):
         name = argv[1]
+        # "Hooks" means "Household & Decor/Hooks" when only one open proposal ends that way.
+        leaf = [n for n in proposals if n.split("/")[-1].lower() == name.lower()]
+        if name not in proposals and len(leaf) == 1:
+            name = leaf[0]
         if name not in proposals:
             sys.exit(f"No open proposal named {name!r}. Run: print-categories.py list")
         decisions = read("decisions.json", {})
