@@ -88,6 +88,12 @@ class SorterTest(unittest.TestCase):
         self.assertTrue((self.inbox / "_Failed" / "photos.zip").exists())
         self.assertEqual(self.tree("Prints"), [])
 
+    def test_late_sidecar_logged_and_removed(self):
+        self.put("gone.stl.source-url", b"https://example.com/m")
+        self.s.late_sidecars(age=0)
+        self.assertEqual(os.listdir(self.inbox), [])
+        self.assertIn("example.com", (self.lib / ".sorter" / "moves.jsonl").read_text())
+
     def test_corrupt_zip_rejected(self):
         self.put("broken.zip", b"not a zip")
         self.run_once()

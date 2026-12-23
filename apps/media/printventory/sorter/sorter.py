@@ -187,7 +187,16 @@ class Sorter:
             return False
         return path.is_file() and not path.is_symlink() and time.time() - path.stat().st_mtime >= settle
 
+    def late_sidecars(self, age=600):
+        """A source URL can sync after its file was filed: record it, then drop the sidecar."""
+        for side in self.inbox.glob("*" + SIDECAR):
+            if not side.with_name(side.name[: -len(SIDECAR)]).exists() and time.time() - side.stat().st_mtime >= age:
+                self.log(action="source", file=side.name[: -len(SIDECAR)],
+                         source=side.read_text(errors="replace")[:500].strip())
+                side.unlink()
+
     def run_once(self, settle=20):
+        self.late_sidecars()
         items = [p for p in sorted(self.inbox.iterdir()) if self.ready(p, settle)]
         items = [p for p in items if p.suffix.lower() in PRINT | CAD | {".zip"}]
         if not items:
