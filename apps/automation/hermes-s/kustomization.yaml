@@ -9,10 +9,9 @@ resources:
   - namespace.yaml
   - pvc-hermes-s-data.yaml
   - configmap-hermes-s-config.yaml
-  - sealedsecret-hermes-s-config.yaml
+  - externalsecret-hermes-s-config.yaml
   - deployment-hermes-s.yaml
   - service-hermes-s.yaml
   - servicemonitor-hermes-s.yaml
   - ingressroute-hermes-s.yaml
   - ciliumnetworkpolicy-hermes-s.yaml
-  - externalsecret-eso-check.yaml

@@ -9,11 +9,10 @@ resources:
   - namespace.yaml
   - pvc-hermes-t-data.yaml
   - configmap-hermes-t-config.yaml
-  - sealedsecret-hermes-t-config.yaml
+  - externalsecret-hermes-t-config.yaml
   - rbac-windmill-runner-exec.yaml
   - deployment-hermes-t.yaml
   - service-hermes-t.yaml
   - servicemonitor-hermes-t.yaml
   - ingressroute-hermes-t.yaml
   - ciliumnetworkpolicy-hermes-t.yaml
-  - externalsecret-eso-check.yaml
