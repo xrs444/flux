@@ -13,3 +13,4 @@ resources:
   - deployment-scanopy.yaml
   - service-scanopy.yaml
   - ingressroute-scanopy.yaml
+  - externalsecret-eso-check.yaml
