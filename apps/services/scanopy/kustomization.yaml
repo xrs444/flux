@@ -9,8 +9,7 @@ resources:
   - namespace.yaml
   - pvc-scanopy-postgres.yaml
   - pvc-scanopy-data.yaml
-  - sealedsecret-scanopy.yaml
+  - externalsecret-scanopy.yaml
   - deployment-scanopy.yaml
   - service-scanopy.yaml
   - ingressroute-scanopy.yaml
-  - externalsecret-eso-check.yaml
