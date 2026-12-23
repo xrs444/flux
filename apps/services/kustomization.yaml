@@ -6,6 +6,7 @@ resources:
   - ./atuin
   - ./craftycontroller
   - ./dashy
+  - ./ferdium
   - ./linkwarden
   - ./lubelogger
   - ./mealie

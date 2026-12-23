@@ -1,0 +1,12 @@
+# Ferdium-server - syncs Ferdium services/workspaces between xlt1-t and xdt1-t.
+# Own accounts (no OIDC). Service logins/cookies are NOT synced.
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - pvc-ferdium.yaml
+  - deployment-ferdium.yaml
+  - service-ferdium.yaml
+  - ingressroute-ferdium.yaml
+  - ciliumnetworkpolicy-ferdium.yaml

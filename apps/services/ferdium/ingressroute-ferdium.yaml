@@ -1,0 +1,17 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ferdium
+  namespace: ferdium
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`ferdium.xrs444.net`)
+      kind: Rule
+      services:
+        - name: ferdium
+          port: 3333
+  tls:
+    secretName: letsencrypt-wildcard-cert-xrs444.net

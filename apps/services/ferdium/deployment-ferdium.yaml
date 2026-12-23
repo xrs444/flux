@@ -1,0 +1,88 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ferdium
+  namespace: ferdium
+  labels:
+    app: ferdium
+spec:
+  revisionHistoryLimit: 3
+  replicas: 1
+  # ReadWriteOnce PVC: the old pod must release it first.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ferdium
+  template:
+    metadata:
+      labels:
+        app: ferdium
+    spec:
+      containers:
+        - name: ferdium
+          image: ferdium/ferdium-server:2.0.15
+          ports:
+            - containerPort: 3333
+              name: http
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: APP_URL
+              value: https://ferdium.xrs444.net
+            - name: DB_CONNECTION
+              value: sqlite
+            - name: DATA_DIR
+              value: /data
+            - name: JWT_USE_PEM
+              value: "true"
+            # Set to "false" once the account has been created.
+            - name: IS_REGISTRATION_ENABLED
+              value: "true"
+            - name: IS_CREATION_ENABLED
+              value: "false"
+            - name: IS_DASHBOARD_ENABLED
+              value: "true"
+            - name: CONNECT_WITH_FRANZ
+              value: "true"
+          # subPath keeps the volume's lost+found out of the recipes dir,
+          # which the entrypoint needs empty for its first git clone.
+          volumeMounts:
+            - name: data
+              mountPath: /data
+              subPath: data
+            - name: data
+              mountPath: /app/recipes
+              subPath: recipes
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+          # Every start pulls and packages the recipe repo, which is slow.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: ferdium-data
