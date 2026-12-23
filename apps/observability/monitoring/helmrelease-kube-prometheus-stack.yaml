@@ -45,14 +45,15 @@ spec:
         # the event was itself at risk of being killed by a similar one.
         # Pinned to xsvr2 instead (80GiB VM, ~8% used) via the reserved
         # node-role.kubernetes.io/ha-only taint — see Talos/patches/v-k8s-xsvr2.yaml.
-        # Limit sized above observed usage (1572Mi via `kubectl top`).
+        # Raised 2026-12-22: working set ran 1.5-1.9Gi over a week and tripped
+        # ContainerMemoryNearLimit against the old 2Gi limit.
         resources:
           requests:
             cpu: 250m
-            memory: 1Gi
+            memory: 1536Mi
           limits:
             cpu: 1000m
-            memory: 2Gi
+            memory: 3Gi
         tolerations:
           - key: node-role.kubernetes.io/ha-only
             operator: Equal
