@@ -29,6 +29,17 @@ spec:
         - name: sorter
           image: python:3.13-alpine
           command: ["python3", "-B", "-u", "/app/sorter.py"]
+          env:
+            - name: LLM_URL
+              value: http://xcog1.lan:4000/v1
+            - name: LLM_MODEL
+              value: qwen4-35b-a3b
+            - name: LLM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: sorter-llm
+                  key: api-key
+                  optional: true
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

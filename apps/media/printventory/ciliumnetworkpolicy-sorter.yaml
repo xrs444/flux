@@ -1,4 +1,5 @@
-# The sorter handles untrusted downloads and needs no network at all.
+# The sorter handles untrusted downloads: no ingress, and egress only to the LLM on xcog1
+# plus the DNS lookups for it.
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -12,4 +13,22 @@ spec:
   ingress:
     - {}
   egress:
-    - {}
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: xcog1.lan
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP

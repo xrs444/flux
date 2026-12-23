@@ -1,6 +1,6 @@
 import os, tempfile, unittest, zipfile
 from pathlib import Path
-from sorter import Sorter
+from sorter import Sorter, valid_new, CATEGORIES
 
 
 class SorterTest(unittest.TestCase):
@@ -98,6 +98,40 @@ class SorterTest(unittest.TestCase):
         self.zip("lib-master.zip", {"lib-master/a.scad": "a", "lib-master/sub/b.scad": "b"})
         self.run_once()
         self.assertEqual(self.tree("CAD"), ["_Unsorted/lib-master/a.scad", "_Unsorted/lib-master/sub/b.scad"])
+
+    def test_llm_category_used(self):
+        self.s.llm = lambda name, files, cats: {"category": "Household & Decor"}
+        self.put("vase.stl")
+        self.run_once()
+        self.assertEqual(self.tree("Prints"), ["Household & Decor/vase/vase.stl"])
+
+    def test_llm_down_files_unsorted_then_review_moves_it(self):
+        def down(*a):
+            raise OSError("down")
+        self.s.llm = down
+        self.put("vase.stl")
+        self.run_once()
+        self.assertEqual(self.tree("Prints"), ["_Unsorted/vase/vase.stl"])
+        self.s.llm = lambda name, files, cats: {"category": "Household & Decor"}
+        self.s.review_unsorted()
+        self.assertEqual(self.tree("Prints"), ["Household & Decor/vase/vase.stl"])
+
+    def test_new_category_waits_for_approval(self):
+        self.s.llm = lambda name, files, cats: {"new_category": "Garden"}
+        self.put("planter.stl")
+        self.run_once()
+        self.assertEqual(self.tree("Prints"), ["_Unsorted/planter/planter.stl"])
+        self.s.apply_decisions()
+        self.assertEqual(self.tree("Prints"), ["_Unsorted/planter/planter.stl"])
+        self.s.write_state("decisions.json", {"Garden": "Outdoor"})
+        self.s.apply_decisions()
+        self.assertEqual(self.tree("Prints"), ["Outdoor/planter/planter.stl"])
+        self.assertIn("Outdoor", self.s.categories())
+
+    def test_unsafe_category_names(self):
+        for bad in ("../x", "a/b/c", ".hidden", "Nope/Sub", "Keycaps", "x" * 60, None):
+            self.assertFalse(valid_new(bad, CATEGORIES), bad)
+        self.assertTrue(valid_new("Electronics/Sensors", CATEGORIES))
 
     def test_corrupt_zip_rejected(self):
         self.put("broken.zip", b"not a zip")

@@ -18,6 +18,7 @@ resources:
   - ./helmrelease-oauth2-proxy.yaml
   - ./ingressroute-printventory.yaml
   - ./pv-printventory-inbox.yaml
+  - ./externalsecret-sorter-llm.yaml
   - ./deployment-sorter.yaml
   - ./ciliumnetworkpolicy-sorter.yaml
 
