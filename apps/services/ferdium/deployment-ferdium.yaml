@@ -37,9 +37,9 @@ spec:
               value: /data
             - name: JWT_USE_PEM
               value: "true"
-            # Set to "false" once the account has been created.
+            # Closed after the account was created; set "true" briefly to add another.
             - name: IS_REGISTRATION_ENABLED
-              value: "true"
+              value: "false"
             - name: IS_CREATION_ENABLED
               value: "false"
             - name: IS_DASHBOARD_ENABLED
