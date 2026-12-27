@@ -73,7 +73,7 @@ spec:
             periodSeconds: 10
             failureThreshold: 30
         - name: note-router
-          image: ghcr.io/xrs444/note-router@sha256:3720eb39808a5f175dd2e7842846f1ee145699d0ccaf29a40c55679c25d94f62
+          image: ghcr.io/xrs444/note-router@sha256:4570f64320238626ed6aed952dc6ad0cd3e89bba077ab990e6a8c68c7f04e1f8
           env:
             - {name: NOTES_ROOT, value: /data}
             # Existing Syncthing (apps/system-services/syncthing) already syncs
