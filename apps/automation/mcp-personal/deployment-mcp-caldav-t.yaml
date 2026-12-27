@@ -74,7 +74,7 @@ spec:
         - name: preflight
           securityContext:
             allowPrivilegeEscalation: false
-          image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
+          image: ghcr.io/xrs444/mcp-personal@sha256:b81b013660c7044e3d05ea1f57689d8b82f1866f712bbc6c92b44ae7468cc757
           command:
             - sh
             - -c
@@ -104,7 +104,7 @@ spec:
           # Update from the "Print digest for deployment pinning" step of
           # the Build MCP Personal Image run after every custom-image/
           # change.
-          image: ghcr.io/xrs444/mcp-personal@sha256:6e8a65344d4c5785c1704de171e6294ce19f9e8c41675e6b96c04948c5305faa
+          image: ghcr.io/xrs444/mcp-personal@sha256:b81b013660c7044e3d05ea1f57689d8b82f1866f712bbc6c92b44ae7468cc757
           command: ["supergateway"]
           args:
             - --stdio
