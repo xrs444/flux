@@ -55,6 +55,10 @@ spec:
             - name: data
               mountPath: /app/recipes
               subPath: recipes
+            # Custom service icons; otherwise lost on every pod restart.
+            - name: data
+              mountPath: /app/build/tmp/uploads
+              subPath: uploads
           resources:
             requests:
               cpu: 100m
