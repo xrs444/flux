@@ -22,7 +22,7 @@ data:
       # -- Registry and repository for the lubelogger image.
       repository: ghcr.io/hargata/lubelogger
       # -- Tag for the image.
-      tag: "v1.6.4"
+      tag: "v1.7.5"
       # -- Image pull policy.
       pullPolicy: IfNotPresent
 
