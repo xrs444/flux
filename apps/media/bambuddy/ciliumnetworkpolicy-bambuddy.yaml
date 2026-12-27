@@ -1,0 +1,21 @@
+# Web access only through Traefik. Egress is open: the printer is reached over the LAN.
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: bambuddy-ingress
+  namespace: bambuddy
+spec:
+  endpointSelector:
+    matchLabels:
+      app: bambuddy
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    - fromEntities:
+        - host

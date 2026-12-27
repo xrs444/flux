@@ -1,0 +1,18 @@
+# No oauth2-proxy: Bambuddy does its own login, and API keys (SpoolBuddy) must get through.
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: bambuddy
+  namespace: bambuddy
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`bambuddy.xrs444.net`)
+      kind: Rule
+      services:
+        - name: bambuddy
+          port: 8000
+  tls:
+    secretName: letsencrypt-wildcard-cert-xrs444.net

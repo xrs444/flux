@@ -1,0 +1,72 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bambuddy
+  namespace: bambuddy
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bambuddy
+  template:
+    metadata:
+      labels:
+        app: bambuddy
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: bambuddy
+          image: ghcr.io/maziggy/bambuddy:1.4.1
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: TZ
+              value: America/Phoenix
+            - name: BAMBUDDY_EXTERNAL_ROOTS
+              value: /external/prints
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            failureThreshold: 5
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+              subPath: data
+            - name: data
+              mountPath: /app/logs
+              subPath: logs
+            - name: library
+              mountPath: /external/prints
+              subPath: Prints
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: bambuddy-data
+        - name: library
+          persistentVolumeClaim:
+            claimName: bambuddy-library

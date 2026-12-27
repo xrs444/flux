@@ -1,0 +1,11 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./namespace.yaml
+  - ./pv-bambuddy-library.yaml
+  - ./pvc-bambuddy.yaml
+  - ./deployment-bambuddy.yaml
+  - ./service-bambuddy.yaml
+  - ./ciliumnetworkpolicy-bambuddy.yaml
+  - ./ingressroute-bambuddy.yaml
