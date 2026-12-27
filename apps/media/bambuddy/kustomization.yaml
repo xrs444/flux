@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./namespace.yaml
+  - ./externalsecret-oauth2-bambuddy.yaml
   - ./pv-bambuddy-library.yaml
   - ./pvc-bambuddy.yaml
   - ./deployment-bambuddy.yaml
