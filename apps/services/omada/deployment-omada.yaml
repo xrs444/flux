@@ -19,6 +19,8 @@ spec:
       labels:
         app: omada-controller
     spec:
+      # MongoDB needs time to shut down cleanly
+      terminationGracePeriodSeconds: 90
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -38,7 +40,7 @@ spec:
                       - v-k8s-xsvr3
       containers:
         - name: omada-controller
-          image: mbentley/omada-controller:6.3.0.112
+          image: mbentley/omada-controller:6.4.0.53
           ports:
             - containerPort: 80  # HTTP
               name: http
@@ -46,7 +48,8 @@ spec:
               name: https
             - containerPort: 8843  # Portal HTTPS
             - containerPort: 8088  # HTTP for portal
-            - containerPort: 8043  # HTTPS for upgrade
+            - containerPort: 8043  # HTTPS management
+            - containerPort: 8044  # Device upgrade (6.4+)
             - containerPort: 29810  # Controller Discovery (UDP)
             - containerPort: 29811  # Controller Management
             - containerPort: 29812  # Controller Upgrade
