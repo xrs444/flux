@@ -20,6 +20,8 @@ spec:
         app: hermes-k
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         # Same fsGroup pattern as hermes-t / hermes-s per the Longhorn
         # non-root container gotcha in .wolf/cerebrum.md.
         fsGroup: 10000
@@ -50,6 +52,8 @@ spec:
         # fixup miss. Idempotent, non-recursive, runs as root (initContainer
         # default).
         - name: seed-config
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v1.0.8
           command:
             - sh
@@ -84,6 +88,8 @@ spec:
         # client -> /opt/data/hs-client (on PYTHONPATH below). local_external
         # mode only needs hindsight-client, not hindsight-embed.
         - name: install-hindsight-plugin
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v2026.9.24
           command:
             - sh
@@ -122,6 +128,8 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-k
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v1.0.8
           command: ["hermes", "gateway", "run"]
           ports:
