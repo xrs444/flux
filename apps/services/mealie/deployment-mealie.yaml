@@ -19,6 +19,9 @@ spec:
       labels:
         app: mealie
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         nodeAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -31,6 +34,8 @@ spec:
                       - v-k8s-xsvr3
       containers:
         - name: mealie
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/mealie-recipes/mealie:v3.32.0
           ports:
             - containerPort: 9000
@@ -122,6 +127,8 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:15-alpine
           ports:
             - containerPort: 5432
