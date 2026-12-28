@@ -20,6 +20,8 @@ spec:
         app: borgwarehouse
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       initContainers:
         - name: fix-permissions
@@ -48,10 +50,13 @@ spec:
             - name: borgwarehouse-repos
               mountPath: /home/borgwarehouse/repos
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 0
             runAsNonRoot: false
       containers:
         - name: borgwarehouse
+          securityContext:
+            allowPrivilegeEscalation: false
           image: borgwarehouse/borgwarehouse:v3.8.1
           ports:
             - containerPort: 3000
