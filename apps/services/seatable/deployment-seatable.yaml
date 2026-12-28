@@ -20,8 +20,13 @@ spec:
       labels:
         app: seatable
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: seatable-config
+          securityContext:
+            allowPrivilegeEscalation: false
           image: busybox:1.38.0
           command:
             - sh
@@ -68,6 +73,8 @@ spec:
               mountPath: /config-templates
       containers:
         - name: seatable
+          securityContext:
+            allowPrivilegeEscalation: false
           image: seatable/seatable-enterprise:7.0.17
           ports:
             - containerPort: 80
@@ -187,6 +194,8 @@ spec:
         # seatable/seatable-release@v7.0.18, with compose hostnames replaced by
         # the pod's loopback (all containers share this pod, like mariadb/redis).
         - name: dtable-server
+          securityContext:
+            allowPrivilegeEscalation: false
           image: seatable/dtable-server-js:7.0.14
           ports:
             - containerPort: 5000
@@ -257,6 +266,8 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 5
         - name: seatable-automation-worker
+          securityContext:
+            allowPrivilegeEscalation: false
           image: seatable/automation-worker:7.0.14
           env:
             - name: SEATABLE_MYSQL_DB_HOST
@@ -328,6 +339,8 @@ spec:
               cpu: 500m
               memory: 512Mi
         - name: mariadb
+          securityContext:
+            allowPrivilegeEscalation: false
           image: mariadb:13
           ports:
             - containerPort: 3306
@@ -361,6 +374,8 @@ spec:
             - --innodb_snapshot_isolation=OFF
             - --max-allowed-packet=32M
         - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
           image: redis:8-alpine
           # 7.0's supported config runs Redis with a password and an
           # allkeys-lru maxmemory (compose default 500mb); sized here to stay
