@@ -19,6 +19,9 @@ spec:
       labels:
         app: syncthing
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         nodeAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -70,10 +73,13 @@ spec:
             - name: data
               mountPath: /var/syncthing
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 1000
             runAsGroup: 1000
       containers:
         - name: syncthing
+          securityContext:
+            allowPrivilegeEscalation: false
           image: syncthing/syncthing:2.1.7
           ports:
             - containerPort: 8384
