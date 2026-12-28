@@ -20,6 +20,8 @@ spec:
         app: hermes-s
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 10000
       initContainers:
         # ConfigMap volumes are always mounted read-only by Kubernetes, even
@@ -44,6 +46,8 @@ spec:
         # locking out anything that isn't the primary owner. Idempotent,
         # non-recursive, runs as root (initContainer default).
         - name: seed-config
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v1.0.8
           command:
             - sh
@@ -78,6 +82,8 @@ spec:
         # client -> /opt/data/hs-client (on PYTHONPATH below). local_external
         # mode only needs hindsight-client, not hindsight-embed.
         - name: install-hindsight-plugin
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v2026.9.24
           command:
             - sh
@@ -116,6 +122,8 @@ spec:
               mountPath: /opt/data
       containers:
         - name: hermes-s
+          securityContext:
+            allowPrivilegeEscalation: false
           image: nousresearch/hermes-agent:v1.0.8
           command: ["hermes", "gateway", "run"]
           ports:
