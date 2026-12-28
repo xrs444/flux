@@ -24,11 +24,15 @@ spec:
         loki.xrs444.net/config-revision: "2026-12-01-ruler-rules"
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 10001
         runAsUser: 10001
         runAsNonRoot: true
       containers:
         - name: loki
+          securityContext:
+            allowPrivilegeEscalation: false
           image: grafana/loki:3.7.11
           args:
             - -config.file=/etc/loki/loki.yaml
