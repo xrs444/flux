@@ -18,8 +18,13 @@ spec:
       labels:
         app: tdarr
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: tdarr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/haveagitgat/tdarr:3.11.00
           imagePullPolicy: IfNotPresent
           ports:
