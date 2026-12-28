@@ -25,6 +25,9 @@ spec:
       labels:
         app: supernote
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       # The image's bundled nginx proxies to upstreams named
       # `supernote-service:9888` / `:19071` (its Docker Compose service name).
       # Without this alias nginx fails with "host not found in upstream" and
@@ -36,12 +39,16 @@ spec:
         # note-router runs as uid 1000 (matches the Syncthing pod / NFS tree);
         # make its private Longhorn volume writable for it.
         - name: chown-sync
+          securityContext:
+            allowPrivilegeEscalation: false
           image: busybox:1.38@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
           command: [sh, -c, "chown 1000:1000 /sync"]
           volumeMounts:
             - {name: sync, mountPath: /sync}
       containers:
         - name: supernote-service
+          securityContext:
+            allowPrivilegeEscalation: false
           image: docker.io/supernote/supernote-service:26.11.27@sha256:d11be6c8161456499651410d866d365423e97bf0ca22737ad305155ee5a74b29
           ports:
             - {containerPort: 8080, name: http}
@@ -94,6 +101,7 @@ spec:
             - {name: syncthing-tree, mountPath: /syncthing}
           # NFS tree is owned by the Syncthing pod's uid.
           securityContext:
+            allowPrivilegeEscalation: false
             runAsUser: 1000
             runAsGroup: 1000
           resources:

@@ -40,8 +40,13 @@ spec:
       labels:
         app: sftp
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: gen-hostkeys
+          securityContext:
+            allowPrivilegeEscalation: false
           image: atmoz/sftp:alpine@sha256:754a1f877f347223549fe6efa146ceacc099b26529a47618aa373adceda992c6
           command:
             - sh
@@ -54,6 +59,8 @@ spec:
             - {name: hostkeys, mountPath: /keys}
       containers:
         - name: sftp
+          securityContext:
+            allowPrivilegeEscalation: false
           image: atmoz/sftp:alpine@sha256:754a1f877f347223549fe6efa146ceacc099b26529a47618aa373adceda992c6
           # user::uid — empty password, key auth only (keys from
           # /home/worknotes/.ssh/keys/*, copied to authorized_keys at start).
