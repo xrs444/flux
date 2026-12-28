@@ -20,6 +20,8 @@ spec:
         app: paperless-ngx
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
@@ -35,6 +37,8 @@ spec:
                       - v-k8s-xsvr3
       containers:
         - name: paperless-ngx
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
           ports:
             - containerPort: 8000
@@ -109,6 +113,8 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
         - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
           image: redis:8-alpine
           args:
             - "--save"
