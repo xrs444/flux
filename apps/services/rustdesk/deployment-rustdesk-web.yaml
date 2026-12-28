@@ -14,8 +14,13 @@ spec:
       labels:
         app: rustdesk-web
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: rustdesk-web
+          securityContext:
+            allowPrivilegeEscalation: false
           image: pmietlicki/rustdesk-web-client:v1
           ports:
             - containerPort: 5000

@@ -6,6 +6,9 @@ metadata:
   namespace: rustdesk
 spec:
   replicas: 1
+  # RWO volume: a rolling update can deadlock on Multi-Attach
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: rustdesk-hbbr
@@ -14,6 +17,9 @@ spec:
       labels:
         app: rustdesk-hbbr
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         podAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -35,6 +41,8 @@ spec:
                       - v-k8s-xsvr3
       containers:
         - name: hbbr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: rustdesk/rustdesk-server:1.1.16
           command: ["hbbr"]
           ports:
