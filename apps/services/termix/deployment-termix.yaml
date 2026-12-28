@@ -19,8 +19,13 @@ spec:
       labels:
         app: termix
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: termix
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/lukegus/termix:26.12.2
           ports:
             - containerPort: 8080

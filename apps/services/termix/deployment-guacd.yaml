@@ -17,8 +17,13 @@ spec:
       labels:
         app: guacd
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: guacd
+          securityContext:
+            allowPrivilegeEscalation: false
           image: guacamole/guacd:1.6.0
           ports:
             - containerPort: 4822
