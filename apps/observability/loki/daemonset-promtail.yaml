@@ -52,9 +52,14 @@ spec:
       labels:
         app: promtail
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       serviceAccountName: promtail
       containers:
         - name: promtail
+          securityContext:
+            allowPrivilegeEscalation: false
           image: grafana/promtail:3.6.11
           args:
             - -config.file=/etc/promtail/promtail.yaml
