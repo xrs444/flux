@@ -9,6 +9,9 @@ metadata:
     app: powerdns
 spec:
   replicas: 1
+  # RWO volume: a rolling update can deadlock on Multi-Attach
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: powerdns
@@ -18,9 +21,13 @@ spec:
         app: powerdns
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 953
       initContainers:
         - name: init-db
+          securityContext:
+            allowPrivilegeEscalation: false
           image: alpine:3
           command:
             - /bin/sh
@@ -45,6 +52,8 @@ spec:
               readOnly: true
       containers:
         - name: powerdns
+          securityContext:
+            allowPrivilegeEscalation: false
           image: powerdns/pdns-auth-48:4.8.5
           env:
             - name: PDNS_AUTH_API
