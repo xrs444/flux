@@ -23,6 +23,64 @@ spec:
   upgrade:
     remediation:
       retries: 3
+  # Hardening the chart values do not expose uniformly: strategic merge by name.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: windmill-app
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: windmill-app
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: windmill-app
+                        securityContext:
+                          allowPrivilegeEscalation: false
+          - target:
+              kind: Deployment
+              name: windmill-extra
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: windmill-extra
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: windmill-extra
+                        securityContext:
+                          allowPrivilegeEscalation: false
+          - target:
+              kind: StatefulSet
+              name: windmill-postgresql
+            patch: |
+              apiVersion: apps/v1
+              kind: StatefulSet
+              metadata:
+                name: windmill-postgresql
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: postgres
+                        securityContext:
+                          allowPrivilegeEscalation: false
   values:
     # Disable the demo postgresql — we deploy our own via extraDeploy
     postgresql:
