@@ -20,6 +20,22 @@ spec:
   upgrade:
     remediation:
       retries: 3
+  # The chart hardcodes the pod securityContext, so harden it here.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: craftycontroller
+            patch: |
+              - op: add
+                path: /spec/template/spec/securityContext/seccompProfile
+                value:
+                  type: RuntimeDefault
+              - op: add
+                path: /spec/template/spec/containers/0/securityContext
+                value:
+                  allowPrivilegeEscalation: false
   values:
     ingress:
       enabled: false
