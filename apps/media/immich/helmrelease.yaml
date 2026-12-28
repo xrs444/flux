@@ -23,6 +23,46 @@ spec:
     timeout: 20m
     remediation:
       retries: 3
+  # Hardening the chart values do not expose uniformly: strategic merge by name.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: immich-server
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: immich-server
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: main
+                        securityContext:
+                          allowPrivilegeEscalation: false
+          - target:
+              kind: Deployment
+              name: immich-machine-learning
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: immich-machine-learning
+              spec:
+                template:
+                  spec:
+                    securityContext:
+                      seccompProfile:
+                        type: RuntimeDefault
+                    containers:
+                      - name: main
+                        securityContext:
+                          allowPrivilegeEscalation: false
   values:
     # Global env vars — inherited by both server and machine-learning components
     controllers:
