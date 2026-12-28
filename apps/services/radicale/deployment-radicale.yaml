@@ -22,12 +22,16 @@ spec:
         app: radicale
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         # tomsquest/docker-radicale runs as UID 2999 by default (per image
         # docs). Longhorn RWO + non-root: fsGroup so the mounted PVC is
         # writable. Same pattern as hermes-* per the cerebrum note.
         fsGroup: 2999
       containers:
         - name: radicale
+          securityContext:
+            allowPrivilegeEscalation: false
           image: tomsquest/docker-radicale:3.9.3.1
           ports:
             - containerPort: 5232
