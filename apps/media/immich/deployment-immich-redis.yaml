@@ -14,8 +14,13 @@ spec:
       labels:
         app: immich-redis
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: redis
+          securityContext:
+            allowPrivilegeEscalation: false
           image: redis:8-alpine
           ports:
             - containerPort: 6379

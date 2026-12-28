@@ -16,8 +16,13 @@ spec:
       labels:
         app: immich-postgres
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/immich-app/postgres:17-vectorchord0.5.3
           ports:
             - containerPort: 5432
