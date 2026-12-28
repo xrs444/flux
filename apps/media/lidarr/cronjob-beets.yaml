@@ -17,8 +17,13 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: beets
+              securityContext:
+                allowPrivilegeEscalation: false
               image: lscr.io/linuxserver/beets:2.15.0
               command: ["/bin/sh", "-c"]
               args:

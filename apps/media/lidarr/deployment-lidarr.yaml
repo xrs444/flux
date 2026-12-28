@@ -26,8 +26,13 @@ spec:
                     operator: NotIn
                     values:
                       - v-k8s-xsvr3
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: lidarr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: linuxserver/lidarr:3.1.0.4875-ls38
           ports:
             - containerPort: 8686
@@ -93,6 +98,8 @@ spec:
               cpu: 2000m
               memory: 1Gi
         - name: exportarr
+          securityContext:
+            allowPrivilegeEscalation: false
           image: ghcr.io/onedr0p/exportarr:v2.3.0
           args: ["lidarr"]
           ports:
