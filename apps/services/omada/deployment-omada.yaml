@@ -19,6 +19,9 @@ spec:
       labels:
         app: omada-controller
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       # MongoDB needs time to shut down cleanly
       terminationGracePeriodSeconds: 90
       affinity:
@@ -40,6 +43,8 @@ spec:
                       - v-k8s-xsvr3
       containers:
         - name: omada-controller
+          securityContext:
+            allowPrivilegeEscalation: false
           image: mbentley/omada-controller:6.4.0.53
           ports:
             - containerPort: 80  # HTTP
