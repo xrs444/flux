@@ -20,9 +20,13 @@ spec:
         app: vikunja
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: vikunja
+          securityContext:
+            allowPrivilegeEscalation: false
           # Unified image since v0.24; single container serves API + frontend.
           image: vikunja/vikunja:2.8.0
           ports:
@@ -90,6 +94,8 @@ spec:
             periodSeconds: 10
             failureThreshold: 3
         - name: postgres
+          securityContext:
+            allowPrivilegeEscalation: false
           image: postgres:15-alpine
           ports:
             - containerPort: 5432
