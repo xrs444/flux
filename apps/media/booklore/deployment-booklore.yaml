@@ -30,9 +30,13 @@ spec:
                     values:
                       - v-k8s-xsvr3
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         fsGroup: 1000
       containers:
         - name: grimmory
+          securityContext:
+            allowPrivilegeEscalation: false
           image: grimmory/grimmory:v3.5.1
           ports:
             - containerPort: 6565
@@ -128,6 +132,8 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
         - name: mariadb
+          securityContext:
+            allowPrivilegeEscalation: false
           image: mariadb:12-noble
           ports:
             - containerPort: 3306
