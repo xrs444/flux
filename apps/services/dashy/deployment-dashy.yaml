@@ -29,7 +29,7 @@ spec:
         - name: dashy
           securityContext:
             allowPrivilegeEscalation: false
-          image: lissy93/dashy:4.10.8
+          image: lissy93/dashy:4.10.17
           imagePullPolicy: IfNotPresent
           command: ["node", "server"]
           ports:
