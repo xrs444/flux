@@ -1,0 +1,74 @@
+---
+# Trend-based capacity alerts: "on course to run out", not only fixed
+# thresholds. Added after hermes-t-data filled over a week (2026-12).
+# ZFS pool fill is only visible through mounted datasets (fstype zfs).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: capacity-trends
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/name: kube-prometheus-stack
+spec:
+  groups:
+    - name: capacity-trends
+      rules:
+        - alert: VolumeFillingWithin14Days
+          expr: |
+            kubelet_volume_stats_available_bytes / kubelet_volume_stats_capacity_bytes < 0.2
+            and predict_linear(kubelet_volume_stats_available_bytes[3d], 14 * 86400) < 0
+          for: 6h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "Volume {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} on course to fill within 14 days"
+            description: "{{ $value | humanizePercentage }} free and shrinking over the last 3 days."
+        - alert: VolumeAlmostFull
+          expr: |
+            kubelet_volume_stats_available_bytes / kubelet_volume_stats_capacity_bytes < 0.1
+          for: 15m
+          labels:
+            severity: critical
+            category: capacity
+          annotations:
+            summary: "Volume {{ $labels.namespace }}/{{ $labels.persistentvolumeclaim }} almost full"
+            description: "Only {{ $value | humanizePercentage }} free. Grow or prune it before the app fails."
+        - alert: HostFilesystemFillingWithin14Days
+          expr: |
+            node_filesystem_avail_bytes{fstype=~"ext4|xfs|btrfs|zfs"} / node_filesystem_size_bytes < 0.2
+            and predict_linear(node_filesystem_avail_bytes{fstype=~"ext4|xfs|btrfs|zfs"}[3d], 14 * 86400) < 0
+          for: 6h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "{{ $labels.instance }} {{ $labels.mountpoint }} on course to fill within 14 days"
+            description: "{{ $value | humanizePercentage }} free and shrinking over the last 3 days."
+        # ZFS ARC is reclaimable, so count it as free on the ZFS hosts.
+        - alert: NodeMemoryTrendingToExhaustion
+          expr: |
+            (node_memory_MemAvailable_bytes + (node_zfs_arc_size or node_memory_MemAvailable_bytes * 0))
+              / node_memory_MemTotal_bytes < 0.2
+            and predict_linear(node_memory_MemAvailable_bytes[3d], 7 * 86400) < 0
+          for: 6h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "{{ $labels.instance }} memory on course to run out within 7 days"
+            description: "{{ $value | humanizePercentage }} available and falling over the last 3 days."
+        - alert: NodeCPURequestsNearlyFull
+          expr: |
+            sum by (node) (
+              kube_pod_container_resource_requests{resource="cpu"}
+              and on (namespace, pod) (kube_pod_status_phase{phase="Running"} == 1)
+            ) / sum by (node) (kube_node_status_allocatable{resource="cpu"}) > 0.9
+          for: 6h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "{{ $labels.node }} CPU reservations over 90%"
+            description: "{{ $value | humanizePercentage }} of CPU is reserved; pods moved here may not schedule."
