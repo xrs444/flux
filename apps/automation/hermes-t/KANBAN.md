@@ -535,7 +535,7 @@ it's not live yet.
 
 **GitHub Actions reconciler** (`gh-actions-reconcile`, added 2026-11-11):
 `gh-actions-watch.py` above has no equivalent closing mechanism of its own —
-it only ever creates/upserts a card per currently-failing run, so every
+it only ever creates/upserts a card per workflow whose latest run on main failed, so every
 failing run it has ever seen stays on the board forever. Confirmed live
 2026-11-11: 25 of 27 CI cards on the `ops` board were stale this way, some
 over a month old (manually archived that backlog the same day). This script

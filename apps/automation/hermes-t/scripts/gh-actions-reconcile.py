@@ -65,7 +65,8 @@ def _gh_get(path: str) -> dict:
 
 
 def _latest_run_for_workflow_id(repo: str, workflow_id: str) -> int | None:
-    """Max run_number among the most recent runs — NOT runs[0]. Confirmed
+    """Latest finished (success/failure) run on main, matching what
+    gh-actions-watch.py files. Max run_number among the most recent runs — NOT runs[0]. Confirmed
     live (2026-11-11): GitHub's own ordering is by created_at/internal id,
     not run_number, and two runs from the same batch (e.g. a single
     Dependabot Updates invocation covering multiple ecosystems) can share
@@ -75,9 +76,10 @@ def _latest_run_for_workflow_id(repo: str, workflow_id: str) -> int | None:
     archiving 36. per_page=5 is a comfortable buffer against ties without
     a second API call."""
     runs = _gh_get(
-        f"/repos/{repo}/actions/workflows/{workflow_id}/runs?per_page=5"
+        f"/repos/{repo}/actions/workflows/{workflow_id}/runs?branch=main&status=completed&per_page=20"
     ).get("workflow_runs", [])
-    numbers = [r["run_number"] for r in runs if r.get("run_number") is not None]
+    numbers = [r["run_number"] for r in runs
+               if r.get("run_number") is not None and r.get("conclusion") in ("success", "failure")]
     return max(numbers) if numbers else None
 
 

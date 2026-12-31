@@ -22,7 +22,7 @@ runs as the job itself, no agent turn, immune to any LLM backend being
 down). The CLI's own `--idempotency-key` on `kanban create` already dedupes
 (returns the existing id instead of creating a duplicate), so this script
 does not need its own list-then-diff logic — it just calls `create` for
-every currently-failing run on every tick; already-existing cards are a
+every currently-failing workflow on every tick; already-existing cards are a
 no-op.
 
 Monitor-script contract note (inherited, no longer load-bearing here): this
@@ -54,16 +54,27 @@ GITHUB_TOKEN = None  # set via env if either repo goes private; see old .sh's he
 
 
 def fetch_failing_runs(repo: str) -> list[dict]:
+    """Workflows whose latest finished run on main failed. Listing recent
+    failures instead re-filed cards for already-fixed runs on every tick:
+    --idempotency-key only matches non-archived cards. gh-actions-reconcile.py
+    must judge "latest" the same way, or the two undo each other."""
     headers = {"Accept": "application/vnd.github+json"}
     if GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/actions/runs?status=failure&per_page=10",
+        f"https://api.github.com/repos/{repo}/actions/runs?branch=main&status=completed&per_page=100",
         headers=headers,
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.load(resp)
-    return data.get("workflow_runs", [])
+    latest: dict[int, dict] = {}
+    for run in data.get("workflow_runs", []):
+        if run.get("conclusion") not in ("success", "failure"):
+            continue  # cancelled/skipped runs say nothing about health
+        best = latest.get(run["workflow_id"])
+        if best is None or run["run_number"] > best["run_number"]:
+            latest[run["workflow_id"]] = run
+    return [run for run in latest.values() if run["conclusion"] == "failure"]
 
 
 def hermes_kanban(*args: str) -> subprocess.CompletedProcess:
