@@ -14,6 +14,12 @@ export async function main(
   const alertname: string = labels.alertname ?? "Unknown Alert";
   const severity: string = labels.severity ?? "warning";
   const namespace: string = labels.namespace ?? "";
+
+  // info alerts get a Kanban card (next step) but no ntfy push: they buried
+  // real warnings (hermes-t-data filled after its alert was missed, 2026-12).
+  if (severity === "info") {
+    return { skipped: "info severity is not pushed to ntfy", alertname };
+  }
   const summary: string = annotations.summary ?? alertname;
   const description: string = annotations.description ?? "";
 
