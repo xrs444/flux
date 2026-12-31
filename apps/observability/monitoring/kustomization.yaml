@@ -51,6 +51,7 @@ resources:
   # Host root-disk alerts + fail2ban exporter alerts (added 2026-12-14, NixOS 26.11
   # rollout) and the :9191 fail2ban scrape job they rely on
   - scrapeconfig-fail2ban.yaml
+  - scrapeconfig-node-xidm1.yaml
   - prometheusrule-host-disk-fail2ban.yaml
   # Overall System Status dashboard state (0/1/2 GOOD/CAUTION/WARNING recording rules)
   - prometheusrule-status-state.yaml

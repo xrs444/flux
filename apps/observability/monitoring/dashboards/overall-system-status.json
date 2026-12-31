@@ -4,7 +4,7 @@
   "annotations": {
     "list": []
   },
-  "description": "Status at a glance for every host, network device, infrastructure service, and application \u2014 green/yellow/red.",
+  "description": "Status at a glance for every host, network device, infrastructure service, and application — green/yellow/red.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -792,7 +792,93 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "homeprod:host:state{instance=\"cmrpi1.corgi-squeaker.ts.net:9100\"}",
+          "expr": "2 * max(up{site=\"cmr\", job=\"integrations/unix\"}) or vector(0)",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 18,
+        "y": 1
+      },
+      "id": 215,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "xcog1",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "homeprod:host:state{instance=\"xcog1.lan:9100\"}",
           "legendFormat": ""
         }
       ]
@@ -4250,7 +4336,7 @@
         "y": 17
       },
       "id": 200,
-      "title": "Certificates (HTTPS endpoints \u2014 cert expiry caution)",
+      "title": "Certificates (HTTPS endpoints — cert expiry caution)",
       "type": "row"
     },
     {
@@ -5257,92 +5343,6 @@
         "x": 22,
         "y": 18
       },
-      "id": 212,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "title": "Garage",
-      "type": "stat",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "homeprod:endpoint:state{instance=\"https://garage.xrs444.net\"}",
-          "legendFormat": ""
-        }
-      ]
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "WARNING",
-                  "color": "#ff2200",
-                  "index": 0
-                },
-                "1": {
-                  "text": "CAUTION",
-                  "color": "#ffaa00",
-                  "index": 1
-                },
-                "2": {
-                  "text": "GOOD",
-                  "color": "#33cc99",
-                  "index": 2
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#ff2200",
-                "value": null
-              },
-              {
-                "color": "#ffaa00",
-                "value": 1
-              },
-              {
-                "color": "#33cc99",
-                "value": 2
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 2,
-        "w": 2,
-        "x": 0,
-        "y": 20
-      },
       "id": 213,
       "options": {
         "colorMode": "background",
@@ -5426,7 +5426,7 @@
       "gridPos": {
         "h": 2,
         "w": 2,
-        "x": 2,
+        "x": 0,
         "y": 20
       },
       "id": 214,

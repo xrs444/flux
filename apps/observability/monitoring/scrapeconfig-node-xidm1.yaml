@@ -1,0 +1,22 @@
+---
+# node_exporter on xidm1, which has no entry in the
+# prometheus-additional-scrape-configs SealedSecret. jobName "node" so the
+# homeprod:host:state rule and the node alerts cover it like the other hosts.
+# The instance label is pinned to the address the status dashboard queries.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: node-xidm1
+  namespace: monitoring
+  labels:
+    app: kube-prometheus-stack
+    release: kube-prometheus-stack
+spec:
+  jobName: node
+  scrapeInterval: 30s
+  staticConfigs:
+    - targets:
+        - xidm1.lan:9100
+  relabelings:
+    - targetLabel: instance
+      replacement: 172.20.1.111:9100
