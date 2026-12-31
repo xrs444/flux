@@ -2940,6 +2940,92 @@
       ]
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 10
+      },
+      "id": 243,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "External Secrets",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"external-secrets\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -4328,12 +4414,2334 @@
       ]
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 15
+      },
+      "id": 216,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Atuin",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"atuin\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 15
+      },
+      "id": 217,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Bambuddy",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"bambuddy\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 15
+      },
+      "id": 218,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Booklore",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"booklore\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 15
+      },
+      "id": 219,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "BorgWarehouse",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"borgwarehouse\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 15
+      },
+      "id": 220,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Crafty",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"craftycontroller\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 18,
+        "y": 15
+      },
+      "id": 221,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Dashy",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"dashy\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 20,
+        "y": 15
+      },
+      "id": 222,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Ferdium",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"ferdium\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 22,
+        "y": 15
+      },
+      "id": 223,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Hermes-K",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"hermes-k\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 0,
+        "y": 17
+      },
+      "id": 224,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Hermes-S",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"hermes-s\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 17
+      },
+      "id": 225,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Hermes-T",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"hermes-t\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 17
+      },
+      "id": 226,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Hindsight",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"hindsight\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 17
+      },
+      "id": 227,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Linkwarden",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"linkwarden\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 17
+      },
+      "id": 228,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "LubeLogger",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"lubelogger\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 17
+      },
+      "id": 229,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "MCP Gateway",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"mcp-gateway\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 17
+      },
+      "id": 230,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "MCP Personal",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"mcp-personal\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 14,
+        "y": 17
+      },
+      "id": 231,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "MCP Tools",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"mcp-tools\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 16,
+        "y": 17
+      },
+      "id": 232,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "PowerDNS",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"xlab-mgmt\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 18,
+        "y": 17
+      },
+      "id": 233,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Printventory",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"printventory\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 20,
+        "y": 17
+      },
+      "id": 234,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Radicale",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"radicale\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 22,
+        "y": 17
+      },
+      "id": 235,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "RomM",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"romm\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 0,
+        "y": 19
+      },
+      "id": 236,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "RustDesk",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"rustdesk\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 2,
+        "y": 19
+      },
+      "id": 237,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Samba DC",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"samba-dc\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 4,
+        "y": 19
+      },
+      "id": 238,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Scanopy",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"scanopy\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 6,
+        "y": 19
+      },
+      "id": 239,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "SeaTable",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"seatable\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 8,
+        "y": 19
+      },
+      "id": 240,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Supernote",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"supernote\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 10,
+        "y": 19
+      },
+      "id": 241,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Termix",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"termix\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "WARNING",
+                  "color": "#ff2200",
+                  "index": 0
+                },
+                "1": {
+                  "text": "CAUTION",
+                  "color": "#ffaa00",
+                  "index": 1
+                },
+                "2": {
+                  "text": "GOOD",
+                  "color": "#33cc99",
+                  "index": 2
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#ff2200",
+                "value": null
+              },
+              {
+                "color": "#ffaa00",
+                "value": 1
+              },
+              {
+                "color": "#33cc99",
+                "value": 2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 2,
+        "x": 12,
+        "y": 19
+      },
+      "id": 242,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "title": "Vikunja",
+      "type": "stat",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "min(homeprod:app:state{namespace=\"vikunja\"})",
+          "legendFormat": ""
+        }
+      ]
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 17
+        "y": 21
       },
       "id": 200,
       "title": "Certificates (HTTPS endpoints — cert expiry caution)",
@@ -4395,7 +6803,7 @@
         "h": 2,
         "w": 2,
         "x": 0,
-        "y": 18
+        "y": 22
       },
       "id": 201,
       "options": {
@@ -4481,7 +6889,7 @@
         "h": 2,
         "w": 2,
         "x": 2,
-        "y": 18
+        "y": 22
       },
       "id": 202,
       "options": {
@@ -4567,7 +6975,7 @@
         "h": 2,
         "w": 2,
         "x": 4,
-        "y": 18
+        "y": 22
       },
       "id": 203,
       "options": {
@@ -4653,7 +7061,7 @@
         "h": 2,
         "w": 2,
         "x": 6,
-        "y": 18
+        "y": 22
       },
       "id": 204,
       "options": {
@@ -4739,7 +7147,7 @@
         "h": 2,
         "w": 2,
         "x": 8,
-        "y": 18
+        "y": 22
       },
       "id": 205,
       "options": {
@@ -4825,7 +7233,7 @@
         "h": 2,
         "w": 2,
         "x": 10,
-        "y": 18
+        "y": 22
       },
       "id": 206,
       "options": {
@@ -4911,7 +7319,7 @@
         "h": 2,
         "w": 2,
         "x": 12,
-        "y": 18
+        "y": 22
       },
       "id": 207,
       "options": {
@@ -4997,7 +7405,7 @@
         "h": 2,
         "w": 2,
         "x": 14,
-        "y": 18
+        "y": 22
       },
       "id": 208,
       "options": {
@@ -5083,7 +7491,7 @@
         "h": 2,
         "w": 2,
         "x": 16,
-        "y": 18
+        "y": 22
       },
       "id": 209,
       "options": {
@@ -5169,7 +7577,7 @@
         "h": 2,
         "w": 2,
         "x": 18,
-        "y": 18
+        "y": 22
       },
       "id": 210,
       "options": {
@@ -5255,7 +7663,7 @@
         "h": 2,
         "w": 2,
         "x": 20,
-        "y": 18
+        "y": 22
       },
       "id": 211,
       "options": {
@@ -5341,7 +7749,7 @@
         "h": 2,
         "w": 2,
         "x": 22,
-        "y": 18
+        "y": 22
       },
       "id": 213,
       "options": {
@@ -5427,7 +7835,7 @@
         "h": 2,
         "w": 2,
         "x": 0,
-        "y": 20
+        "y": 24
       },
       "id": 214,
       "options": {
@@ -5463,7 +7871,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 26
       },
       "id": 154,
       "title": "Active Alerts",
@@ -5482,7 +7890,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 27
       },
       "id": 155,
       "options": {
