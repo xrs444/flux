@@ -1,7 +1,7 @@
 ---
 # Trend-based capacity alerts: "on course to run out", not only fixed
 # thresholds. Added after hermes-t-data filled over a week (2026-12).
-# ZFS pool fill is only visible through mounted datasets (fstype zfs).
+# ZFS pools are covered by the zfs-pools group below.
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -72,3 +72,47 @@ spec:
           annotations:
             summary: "{{ $labels.node }} CPU reservations over 90%"
             description: "{{ $value | humanizePercentage }} of CPU is reserved; pods moved here may not schedule."
+    # Pool level (zfs_exporter): datasets don't show how full the pool is.
+    - name: zfs-pools
+      rules:
+        - alert: ZFSPoolLowSpace
+          expr: |
+            zfs_pool_free_bytes / zfs_pool_size_bytes < 0.2
+          for: 1h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "ZFS pool {{ $labels.pool }} has under 20% free"
+            description: "{{ $value | humanizePercentage }} free on {{ $labels.pool }} ({{ $labels.instance }})."
+        - alert: ZFSPoolFillingWithin30Days
+          expr: |
+            zfs_pool_free_bytes / zfs_pool_size_bytes < 0.4
+            and predict_linear(zfs_pool_free_bytes[7d], 30 * 86400) < 0
+          for: 6h
+          labels:
+            severity: warning
+            category: capacity
+          annotations:
+            summary: "ZFS pool {{ $labels.pool }} on course to fill within 30 days"
+            description: "{{ $value | humanizePercentage }} free and shrinking over the last 7 days."
+        - alert: ZFSPoolAlmostFull
+          expr: |
+            zfs_pool_free_bytes / zfs_pool_size_bytes < 0.1
+          for: 15m
+          labels:
+            severity: critical
+            category: capacity
+          annotations:
+            summary: "ZFS pool {{ $labels.pool }} almost full"
+            description: "Only {{ $value | humanizePercentage }} free on {{ $labels.pool }} ({{ $labels.instance }})."
+        - alert: ZFSPoolUnhealthy
+          expr: |
+            zfs_pool_health != 0
+          for: 5m
+          labels:
+            severity: critical
+            category: storage
+          annotations:
+            summary: "ZFS pool {{ $labels.pool }} is not healthy"
+            description: "Run `zpool status {{ $labels.pool }}` on {{ $labels.instance }}."
