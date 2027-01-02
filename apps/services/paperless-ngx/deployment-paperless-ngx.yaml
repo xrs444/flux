@@ -39,7 +39,7 @@ spec:
         - name: paperless-ngx
           securityContext:
             allowPrivilegeEscalation: false
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
           ports:
             - containerPort: 8000
               name: http
